@@ -62,7 +62,7 @@ export default function Pages() {
           description="Stay updated with the Bicol University Chemical Science Society on our official social media pages."
         />
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
+        <div className="mt-10 grid gap-4 sm:mt-12 sm:gap-6 md:grid-cols-2">
           {socialPages.map((page) => (
             <PageItem key={page.platform} className="h-full">
               <SocialCard page={page} />
@@ -83,19 +83,19 @@ function SocialCard({ page }: { page: SocialPage }) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`${platform}: ${handle} (opens in a new tab)`}
-      className={`${glassCard} group flex h-full flex-col p-7 transition hover:border-[#c68de5]/50 hover:bg-[#8f7ca0]/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#dba4eb] sm:p-8`}
+      className={`${glassCard} group flex h-full flex-col p-6 transition hover:border-[#c68de5]/50 hover:bg-[#8f7ca0]/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#dba4eb] sm:p-8`}
     >
       <div className="flex items-start justify-between gap-4">
         <div className="flex items-center gap-4">
           <span
             aria-hidden
-            className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-[#ad63cf]/25 transition group-hover:bg-[#ad63cf]/40"
+            className="grid h-12 w-12 shrink-0 sm:h-14 sm:w-14 place-items-center rounded-2xl bg-[#ad63cf]/25 transition group-hover:bg-[#ad63cf]/40"
           >
-            <Icon className="h-7 w-7 text-[#dba4eb]" />
+            <Icon className="h-6 w-6 text-[#dba4eb] sm:h-7 sm:w-7" />
           </span>
           <div className="min-w-0">
-            <h2 className="text-2xl font-bold text-[#ead9ec]">{platform}</h2>
-            <p className="truncate font-monda text-sm text-[#c68de5]">{handle}</p>
+            <h2 className="text-xl font-bold text-[#ead9ec] sm:text-2xl">{platform}</h2>
+            <p className="font-monda text-sm text-[#c68de5] [overflow-wrap:anywhere] sm:truncate">{handle}</p>
           </div>
         </div>
         <ArrowUpRight
@@ -104,7 +104,7 @@ function SocialCard({ page }: { page: SocialPage }) {
         />
       </div>
 
-      <p className="mt-5 flex-1 leading-relaxed text-[#efe3f0]/80">{description}</p>
+      <p className="mt-4 flex-1 text-[15px] leading-relaxed text-[#efe3f0]/80 sm:mt-5 sm:text-base">{description}</p>
 
       <span className="mt-6 inline-flex items-center gap-1.5 font-monda text-sm text-[#dba4eb] transition group-hover:text-white">
         Visit page

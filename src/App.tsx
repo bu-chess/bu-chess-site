@@ -3,6 +3,7 @@ import { AnimatePresence, MotionConfig } from 'motion/react'
 
 import Backdrop from './components/Backdrop'
 import Navbar from './components/Navbar'
+import ScrollBar from './components/ScrollBar'
 import Home from './pages/Home'
 import Directory from './pages/Directory'
 import Pages from './pages/Pages'
@@ -19,6 +20,7 @@ export default function App() {
     <div className="relative min-h-dvh w-full">
       <Backdrop />
       <Navbar />
+      <ScrollBar />
 
       <main className="relative w-full">
         {/* Honors the OS "reduce motion" setting; old page fades out, then the new one starts at the top */}

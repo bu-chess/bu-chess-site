@@ -1,10 +1,11 @@
 import PageMotion, { PageItem } from '../components/PageMotion'
+import { pageShell } from '../lib/ui'
 
 export default function Contact() {
   return (
     <PageMotion>
-      <section className="relative z-10 min-h-screen px-6 pb-16 pt-36 text-white">
-        <div className="mx-auto max-w-2xl">
+      <section className={`${pageShell} min-h-screen`}>
+        <div>
           <PageItem>
             <h1 className="mb-4 text-2xl font-semibold text-[#ead9ec]">Contact</h1>
           </PageItem>
