@@ -59,12 +59,12 @@ export default function Directory() {
         />
 
         {sections.map(({ title, people }) => (
-          <div key={title} className="mt-14">
+          <div key={title} className="mt-10 sm:mt-14">
             <PageItem>
-              <h2 className="text-2xl font-bold text-[#ead9ec] sm:text-3xl">{title}</h2>
+              <h2 className="text-xl font-bold text-[#ead9ec] sm:text-3xl">{title}</h2>
             </PageItem>
 
-            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-4 grid gap-4 sm:mt-6 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
               {people.map((person, i) => (
                 <PersonCard key={`${person.position}-${i}`} person={person} />
               ))}
@@ -80,9 +80,9 @@ function PersonCard({ person }: { person: Person }) {
   const { name, position, detail, photo } = person
 
   return (
-    <PageItem className={`${glassCard} flex flex-col items-center p-6 text-center`}>
+    <PageItem className={`${glassCard} flex flex-col items-center p-5 text-center sm:p-6`}>
       {/* Photo, or a placeholder avatar until one is added */}
-      <div className="grid h-24 w-24 place-items-center overflow-hidden rounded-full border border-white/15 bg-[#ad63cf]/20">
+      <div className="grid h-20 w-20 place-items-center sm:h-24 sm:w-24 overflow-hidden rounded-full border border-white/15 bg-[#ad63cf]/20">
         {photo ? (
           <img src={photo} alt={name} className="h-full w-full object-cover" />
         ) : (
@@ -90,7 +90,7 @@ function PersonCard({ person }: { person: Person }) {
         )}
       </div>
 
-      <h3 className="mt-5 text-lg font-bold text-[#ead9ec]">{name}</h3>
+      <h3 className="mt-4 text-base font-bold sm:mt-5 sm:text-lg text-[#ead9ec]">{name}</h3>
       <p className="mt-1 font-monda text-sm text-[#c68de5]">{position}</p>
       {detail && <p className="mt-2 text-sm text-[#efe3f0]/60">{detail}</p>}
     </PageItem>

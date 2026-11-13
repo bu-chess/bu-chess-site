@@ -1,25 +1,20 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { useLocation } from 'react-router-dom'
-import homeBackground from '../assets/images/desktop-background.svg'
-import defaultBackground from '../assets/images/default-background.svg'
+import { useBackdrop } from '../lib/backdrop'
 import { MOTION_DURATION, MOTION_EASE } from '../lib/motion'
 
 export default function Backdrop() {
-  const { pathname } = useLocation()
-  const image = pathname === '/' ? homeBackground : defaultBackground
+  const { image, style } = useBackdrop()
 
   return (
-    <div className="fixed inset-0 z-0 overflow-hidden bg-[#1a0f2e]">
+    // `h-lvh` (largest viewport height) instead of `bottom-0`: on phones the address bar slides away
+    // while scrolling, and a background sized to the changing height would visibly jump/rescale.
+    // Keep this box in sync with the navbar's mobile scroll fade, which repaints the same background.
+    <div className="fixed inset-x-0 top-0 z-0 h-lvh overflow-hidden bg-[#1a0f2e]">
       <AnimatePresence>
         <motion.div
           key={image}
           className="absolute inset-0"
-          style={{
-            backgroundImage: `url(${image})`,
-            backgroundPosition: 'center center',
-            backgroundSize: 'cover',
-            backgroundRepeat: 'no-repeat',
-          }}
+          style={style}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
