@@ -18,7 +18,6 @@ const MOBILE_SOLID = 'border-white/20 bg-[#5a2a58]/80 shadow-[0_18px_50px_rgba(4
 
 const navItems = [
   { to: '/', label: 'Home' },
-  { to: '/directory', label: 'Directory' },
   { to: '/pages', label: 'Pages' }
 ]
 
