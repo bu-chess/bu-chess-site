@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 2340" width="1080" height="2340" preserveAspectRatio="xMidYMax slice">
+<defs>
+<linearGradient id="bgBase" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#F7F2FA"/>
+  <stop offset="0.45" stop-color="#F4E8F5"/>
+  <stop offset="0.66" stop-color="#ECE0F6"/>
+  <stop offset="0.85" stop-color="#CFC6F2"/>
+  <stop offset="1" stop-color="#B9AEEA"/>
+</linearGradient>
+<linearGradient id="bgPink" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0.3" stop-color="#E9C2E4" stop-opacity="0"/>
+  <stop offset="0.55" stop-color="#E2AEDB" stop-opacity="0.55"/>
+  <stop offset="0.8" stop-color="#C88BC0" stop-opacity="0.85"/>
+  <stop offset="1" stop-color="#B377AB" stop-opacity="1"/>
+</linearGradient>
+<linearGradient id="pinkMaskGrad" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.85"/>
+  <stop offset="0.35" stop-color="#FFFFFF" stop-opacity="0.95"/>
+  <stop offset="0.55" stop-color="#FFFFFF" stop-opacity="1"/>
+  <stop offset="0.72" stop-color="#FFFFFF" stop-opacity="0.35"/>
+  <stop offset="0.85" stop-color="#FFFFFF" stop-opacity="0"/>
+</linearGradient>
+<mask id="pinkMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="2340"><rect width="1080" height="2340" fill="url(#pinkMaskGrad)"/></mask>
+<radialGradient id="bgGlow" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(60 1250) scale(520 1000)">
+  <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"/>
+  <stop offset="0.6" stop-color="#FBF8FD" stop-opacity="0.5"/>
+  <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="bgLav" gradientUnits="userSpaceOnUse" x1="0" y1="1420" x2="0" y2="2340">
+  <stop offset="0" stop-color="#C9BFF3" stop-opacity="0"/>
+  <stop offset="0.45" stop-color="#C3B8F0" stop-opacity="0.55"/>
+  <stop offset="1" stop-color="#B0A4E6" stop-opacity="0.9"/>
+</linearGradient>
+<radialGradient id="bgViolet" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(1080 2200) scale(700 600)">
+  <stop offset="0" stop-color="#8E80CC" stop-opacity="0.55"/>
+  <stop offset="1" stop-color="#8E80CC" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<rect width="1080" height="2340" fill="url(#bgBase)"/>
+<rect width="1080" height="2340" fill="url(#bgPink)" mask="url(#pinkMask)"/>
+<rect width="1080" height="2340" fill="url(#bgGlow)"/>
+<rect y="1420" width="1080" height="920" fill="url(#bgLav)"/>
+<rect width="1080" height="2340" fill="url(#bgViolet)"/>
+</svg>

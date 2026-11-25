@@ -5,7 +5,6 @@ import Backdrop from './components/Backdrop'
 import Navbar from './components/Navbar'
 import ScrollBar from './components/ScrollBar'
 import Home from './pages/Home'
-import Directory from './pages/Directory'
 import Pages from './pages/Pages'
 import Partners from './pages/Partners'
 import Contact from './pages/Contact'
@@ -28,10 +27,10 @@ export default function App() {
           <AnimatePresence mode="wait" onExitComplete={() => window.scrollTo(0, 0)}>
             <Routes location={location} key={location.pathname}>
               <Route path="/" element={<Home />} />
-              <Route path="/directory" element={<Directory />} />
               <Route path="/pages" element={<Pages />} />
-              {/* Old Directory URL */}
-              <Route path="/about" element={<Navigate to="/directory" replace />} />
+              {/* The Directory page was removed; old links and bookmarks go to the homepage instead of a 404 */}
+              <Route path="/directory" element={<Navigate to="/" replace />} />
+              <Route path="/about" element={<Navigate to="/" replace />} />
               <Route path="/partners" element={<Partners />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/overview" element={<OrganizationOverview />} />
