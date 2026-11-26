@@ -5,6 +5,7 @@ import { PARTNER_FORM_URL } from '../lib/ui'
 import { EASE_OUT } from '../lib/motion'
 import { useMediaQuery } from '../lib/useMediaQuery'
 import { useBackdrop } from '../lib/backdrop'
+import { BackdropLayers } from './Backdrop'
 
 // Mobile scroll fade: fully covers the navbar area, then fades out just below it
 const MOBILE_FADE_MASK = 'linear-gradient(to bottom, #000 0, rgba(0,0,0,0.9) 3.5rem, transparent 6.5rem)'
@@ -70,16 +71,18 @@ export default function Navbar() {
       {/* Top fade: hides page content as it scrolls up under (and above) the navbar */}
       {backdrop.isMobile ? (
         // Mobile: the background is an image, not a flat colour, so the fade repaints the exact same
-        // background (same box as <Backdrop />) and a mask fades it out below the navbar
+        // background (same box and same crossfade as <Backdrop />) and a mask fades it out below the navbar
         <div
           aria-hidden
           className={`
-            pointer-events-none fixed inset-x-0 top-0 z-40 h-lvh
+            pointer-events-none fixed inset-x-0 top-0 z-40 h-lvh overflow-hidden bg-[#1a0f2e]
             transition-opacity duration-500 ease-out
             ${scrolled ? 'opacity-100' : 'opacity-0'}
           `}
-          style={{ ...backdrop.style, maskImage: MOBILE_FADE_MASK, WebkitMaskImage: MOBILE_FADE_MASK }}
-        />
+          style={{ maskImage: MOBILE_FADE_MASK, WebkitMaskImage: MOBILE_FADE_MASK }}
+        >
+          <BackdropLayers />
+        </div>
       ) : (
         <div
           aria-hidden

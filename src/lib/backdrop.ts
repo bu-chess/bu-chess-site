@@ -20,6 +20,13 @@ export const MOBILE_BACKDROP_QUERY = '(max-width: 1023px) and (orientation: port
 const MOBILE_TINT =
   'linear-gradient(180deg, rgba(64,20,62,0.78) 0%, rgba(64,20,62,0.7) 45%, rgba(64,20,62,0.58) 100%)'
 
+/** Both backgrounds a visitor can see on this kind of screen, so they can be loaded ahead of time. */
+export function backgroundsFor(isMobile: boolean) {
+  return isMobile
+    ? [mobileHomeBackground, mobileDefaultBackground]
+    : [desktopHomeBackground, desktopDefaultBackground]
+}
+
 /**
  * The page background for the current screen and route. Shared by <Backdrop /> and the navbar's
  * scroll fade, so the fade is painted with exactly the same background and blends in seamlessly.
