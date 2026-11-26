@@ -3,9 +3,6 @@ import type { Variants } from 'motion/react'
 // Smooth "ease-out-quint"-style curve: fast start, long soft landing
 export const EASE_OUT = [0.22, 1, 0.36, 1] as const
 
-export const MOTION_DURATION = 0.6
-export const MOTION_EASE = EASE_OUT
-
 // Page wrapper: quick fade out on leave, then reveals its items one after another on enter
 export const pageVariants: Variants = {
   hidden: { opacity: 0 },
