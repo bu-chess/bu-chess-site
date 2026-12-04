@@ -10,6 +10,10 @@ import Partners from './pages/Partners'
 import Contact from './pages/Contact'
 import OrganizationOverview from './pages/OrganizationOverview'
 import FlagshipEvents from './pages/FlagshipEvents'
+import About from './pages/About'
+import AnimalShelterEvent from './pages/AnimalShelterEvent'
+import EducationalOutreachEvent from './pages/EducationalOutreachEvent'
+import WebinarsSeminarsEvent from './pages/WebinarsSeminarsEvent'
 import NotFound from './pages/NotFound'
 
 export default function App() {
@@ -30,11 +34,14 @@ export default function App() {
               <Route path="/pages" element={<Pages />} />
               {/* The Directory page was removed; old links and bookmarks go to the homepage instead of a 404 */}
               <Route path="/directory" element={<Navigate to="/" replace />} />
-              <Route path="/about" element={<Navigate to="/" replace />} />
+              <Route path="/about" element={<About />} />
               <Route path="/partners" element={<Partners />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/overview" element={<OrganizationOverview />} />
               <Route path="/events" element={<FlagshipEvents />} />
+              <Route path="/events/animal-shelter-support" element={<AnimalShelterEvent />} />
+              <Route path="/events/educational-outreach" element={<EducationalOutreachEvent />} />
+              <Route path="/events/webinars-seminars" element={<WebinarsSeminarsEvent />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </AnimatePresence>

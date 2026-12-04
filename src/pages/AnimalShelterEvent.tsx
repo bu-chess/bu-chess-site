@@ -1,0 +1,130 @@
+import { useCallback, useState } from 'react';
+import { CalendarDays, MapPin, Users } from 'lucide-react';
+import { PageItem } from '../components/PageMotion';
+import EventPageLayout from '../components/EventPageLayout';
+import {
+  EventPhotoButton,
+  EventPhotoLightbox,
+  EventPhotoSlideshow,
+  type EventPhoto
+} from '../components/EventPhoto';
+import { glassCard } from '../lib/ui';
+import shelterCover from '../assets/images/pages/organization-overview/animal-shelter-support/493309302_1263957109067446_3747202968112400697_n (1).jpg';
+
+const shelterPhotos = Object.entries(
+  import.meta.glob<string>(
+    '../assets/images/pages/organization-overview/animal-shelter-support/*.jpg',
+    {
+      eager: true,
+      import: 'default'
+    }
+  )
+)
+  .filter(([path]) => !path.includes('493309302_1263957109067446_3747202968112400697_n'))
+  .sort(([left], [right]) => left.localeCompare(right))
+  .map(([, src], index) => ({
+    src,
+    alt: `Animal shelter support event photo ${index + 1}`
+  }));
+
+const activityDetails = [
+  { icon: CalendarDays, label: 'When', value: 'Add event date' },
+  { icon: MapPin, label: 'Where', value: 'Add shelter or event location' },
+  { icon: Users, label: 'Who', value: 'Add beneficiaries and participants' }
+];
+
+const activityHighlights = [
+  'Add the supplies or donations provided.',
+  'Add the number of volunteers and participating members.',
+  'Add the shelter or community partner.'
+];
+
+const coverPhoto: EventPhoto = {
+  src: shelterCover,
+  alt: 'BU CheSS students at an animal shelter with donated supplies'
+};
+
+const slideshowPhotos = [coverPhoto, ...shelterPhotos];
+const galleryPhotos = shelterPhotos.slice(0, 6);
+
+export default function AnimalShelterEvent() {
+  const [selectedPhoto, setSelectedPhoto] = useState<EventPhoto | null>(null);
+  const closePhoto = useCallback(() => setSelectedPhoto(null), []);
+
+  return (
+    <EventPageLayout
+      title="Animal Shelter Support"
+      description="Placeholder: Add a short description of this activity, who it helped, and how members took part."
+    >
+      <PageItem className="mx-auto mt-8 w-full max-w-4xl">
+        <EventPhotoSlideshow
+          photos={slideshowPhotos}
+          onOpen={setSelectedPhoto}
+          ariaLabel="Animal shelter support photos"
+          className="aspect-video w-full"
+          imageClassName="object-cover"
+          paused={Boolean(selectedPhoto)}
+        />
+      </PageItem>
+
+      <div className="mt-6 grid gap-4 md:grid-cols-2 sm:gap-6">
+        <PageItem className={`${glassCard} p-5 sm:p-7`}>
+          <h2 className="text-xl font-bold text-[#ead9ec] sm:text-2xl">About this activity</h2>
+          <p className="mt-3 text-[15px] leading-relaxed text-[#efe3f0]/80 sm:text-base">
+            Placeholder: Describe the shelter visit, the support provided, and how members
+            participated.
+          </p>
+
+          <dl className="mt-5 space-y-3 border-t border-white/10 pt-4">
+            {activityDetails.map(({ icon: Icon, label, value }) => (
+              <div key={label} className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-start gap-3">
+                <dt className="flex items-center gap-2 font-monda text-xs text-[#efe3f0]/55">
+                  <Icon className="h-4 w-4 text-[#c68de5]" aria-hidden />
+                  {label}
+                </dt>
+                <dd className="text-sm text-[#efe3f0]/80">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </PageItem>
+
+        <PageItem className={`${glassCard} p-5 sm:p-7`}>
+          <h2 className="text-xl font-bold text-[#ead9ec] sm:text-2xl">Highlights</h2>
+          <ul className="mt-4 space-y-3 text-[15px] leading-relaxed text-[#efe3f0]/80 sm:text-base">
+            {activityHighlights.map((highlight) => (
+              <li key={highlight} className="flex gap-3">
+                <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#c68de5]" />
+                {highlight}
+              </li>
+            ))}
+          </ul>
+        </PageItem>
+      </div>
+
+      <section className="mt-10 sm:mt-12" aria-labelledby="shelter-gallery-title">
+        <PageItem>
+          <h2 id="shelter-gallery-title" className="text-2xl font-bold text-[#ead9ec] sm:text-3xl">
+            Gallery
+          </h2>
+        </PageItem>
+        <PageItem>
+          <p className="mt-2 text-sm text-[#efe3f0]/65">Select a photo to enlarge it.</p>
+        </PageItem>
+
+        <div className="mx-auto mt-5 grid max-w-4xl grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5">
+          {galleryPhotos.map((photo) => (
+            <PageItem key={photo.src}>
+              <EventPhotoButton
+                photo={photo}
+                onOpen={setSelectedPhoto}
+                imageClassName="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+              />
+            </PageItem>
+          ))}
+        </div>
+      </section>
+
+      <EventPhotoLightbox photo={selectedPhoto} onClose={closePhoto} />
+    </EventPageLayout>
+  );
+}

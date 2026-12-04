@@ -41,6 +41,12 @@ body {
   min-height: 100dvh;
 }
 
+@media (min-width: 1024px) {
+  html {
+    font-size: 90%;
+  }
+}
+
 img {
   display: block;
   max-width: 100%;
