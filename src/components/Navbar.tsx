@@ -19,7 +19,8 @@ const MOBILE_SOLID = 'border-white/20 bg-[#5a2a58]/80 shadow-[0_18px_50px_rgba(4
 
 const navItems = [
   { to: '/', label: 'Home' },
-  { to: '/pages', label: 'Pages' }
+  { to: '/pages', label: 'Pages' },
+  { to: '/about', label: 'About' }
 ]
 
 // Page names for the mobile "you are here" label: the nav links plus pages reached from elsewhere.
@@ -28,6 +29,9 @@ const pageNames: Record<string, string> = {
   ...Object.fromEntries(navItems.map((item) => [item.to, item.label])),
   '/overview': 'Overview',
   '/events': 'Events',
+  '/events/animal-shelter-support': 'Shelter Support',
+  '/events/educational-outreach': 'Outreach',
+  '/events/webinars-seminars': 'Learning',
   '/partners': 'Partners',
   '/contact': 'Contact'
 }
