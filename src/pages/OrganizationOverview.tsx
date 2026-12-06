@@ -111,38 +111,8 @@ export default function OrganizationOverview() {
           </div>
         </header>
 
-        {/* Quick facts */}
-        <div className="mt-10 grid grid-cols-1 items-stretch gap-3 sm:mt-12 sm:gap-4 md:grid-cols-3">
-          {quickFacts.map(({ icon: Icon, label, value, compactValue }) => (
-            <PageItem key={label} className={`${glassCard} p-4 sm:p-6`}>
-              <Icon className="h-6 w-6 text-[#c68de5]" aria-hidden />
-              <p className="mt-3 font-monda text-xs uppercase tracking-wider sm:mt-4 sm:text-sm text-[#efe3f0]/60">{label}</p>
-              <p
-                className={`mt-1 font-bold leading-snug text-[#ead9ec] ${compactValue ? 'text-base sm:text-lg' : 'text-lg sm:text-2xl'}`}
-              >
-                {value}
-              </p>
-            </PageItem>
-          ))}
-        </div>
-
-        {/* Mission & vision */}
-        <div className="mt-3 grid gap-3 sm:mt-6 sm:gap-6 md:grid-cols-2">
-          {missionVision.map(({ icon: Icon, title, text }) => (
-            <PageItem key={title} className={`${glassCard} p-6 sm:p-8`}>
-              <div className="flex items-center gap-3">
-                <span className="grid h-11 w-11 place-items-center rounded-full bg-[#ad63cf]/25">
-                  <Icon className="h-5 w-5 text-[#dba4eb]" aria-hidden />
-                </span>
-                <h2 className="text-xl font-bold text-[#ead9ec] sm:text-2xl">{title}</h2>
-              </div>
-              <p className="mt-4 text-justify text-lg leading-relaxed text-[#efe3f0]/80 sm:text-xl">{text}</p>
-            </PageItem>
-          ))}
-        </div>
-
         {/* Event highlights */}
-        <section className="mt-12 sm:mt-16" aria-labelledby="event-highlights-title">
+        <section className="mt-10 sm:mt-12" aria-labelledby="event-highlights-title">
           <div>
             <PageItem>
               <p className="font-monda text-[10px] uppercase tracking-[0.2em] text-[#c68de5] sm:text-xs">
@@ -179,6 +149,52 @@ export default function OrganizationOverview() {
                     </div>
                   </article>
                 </Link>
+              </PageItem>
+            ))}
+          </div>
+        </section>
+
+        {/* Organization details */}
+        <section className="mt-12 sm:mt-16" aria-labelledby="organization-details-title">
+          <div>
+            <PageItem>
+              <p className="font-monda text-[10px] uppercase tracking-[0.2em] text-[#c68de5] sm:text-xs">
+                Who we are
+              </p>
+            </PageItem>
+            <PageItem>
+              <h2 id="organization-details-title" className="mt-1 text-2xl font-bold text-[#ead9ec] sm:text-3xl">
+                About the Organization
+              </h2>
+            </PageItem>
+          </div>
+
+          {/* Quick facts */}
+          <div className="mt-5 grid grid-cols-1 items-stretch gap-3 sm:mt-6 sm:gap-4 md:grid-cols-3">
+            {quickFacts.map(({ icon: Icon, label, value, compactValue }) => (
+              <PageItem key={label} className={`${glassCard} p-4 sm:p-6`}>
+                <Icon className="h-6 w-6 text-[#c68de5]" aria-hidden />
+                <p className="mt-3 font-monda text-xs uppercase tracking-wider sm:mt-4 sm:text-sm text-[#efe3f0]/60">{label}</p>
+                <p
+                  className={`mt-1 font-bold leading-snug text-[#ead9ec] ${compactValue ? 'text-base sm:text-lg' : 'text-lg sm:text-2xl'}`}
+                >
+                  {value}
+                </p>
+              </PageItem>
+            ))}
+          </div>
+
+          {/* Mission & vision */}
+          <div className="mt-3 grid gap-3 sm:mt-6 sm:gap-6 md:grid-cols-2">
+            {missionVision.map(({ icon: Icon, title, text }) => (
+              <PageItem key={title} className={`${glassCard} p-6 sm:p-8`}>
+                <div className="flex items-center gap-3">
+                  <span className="grid h-11 w-11 place-items-center rounded-full bg-[#ad63cf]/25">
+                    <Icon className="h-5 w-5 text-[#dba4eb]" aria-hidden />
+                  </span>
+                  <h3 className="text-xl font-bold text-[#ead9ec] sm:text-2xl">{title}</h3>
+                </div>
+                <p className="mt-4 text-justify text-lg leading-relaxed text-[#efe3f0]/80 sm:text-xl">{text}</p>
               </PageItem>
             ))}
           </div>
