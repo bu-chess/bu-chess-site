@@ -1,5 +1,6 @@
 import { CalendarDays, Eye, GraduationCap, MapPin, Target } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import BackLink from '../components/BackLink'
 import PageMotion, { PageItem } from '../components/PageMotion'
 import { glassCard, pageShell } from '../lib/ui'
 import organizationLogo from '../assets/images/bu-chess-logo-white.png'
@@ -78,7 +79,8 @@ export default function OrganizationOverview() {
     <PageMotion>
       <section className={pageShell}>
         <header className="w-full">
-          <PageItem>
+          <PageItem className="flex items-center gap-2">
+            <BackLink to="/" label="Back to Home" />
             <p className="font-monda text-xs uppercase tracking-[0.2em] text-[#c68de5] sm:text-base">
               Bicol University Chemical Science Society
             </p>
@@ -100,7 +102,8 @@ export default function OrganizationOverview() {
                 </h1>
               </PageItem>
               <PageItem>
-                <p className="mt-4 text-justify text-[15px] leading-relaxed text-[#efe3f0]/80 sm:mt-5 sm:text-xl">
+                {/* Justified only from sm up: on narrow phones justification leaves wide gaps */}
+                <p className="mt-4 text-[15px] leading-relaxed text-[#efe3f0]/80 sm:mt-5 sm:text-justify sm:text-xl">
                   {intro}
                 </p>
               </PageItem>

@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react';
 import { PageItem } from '../components/PageMotion';
 import EventPageLayout from '../components/EventPageLayout';
 import { EventPhotoButton, EventPhotoLightbox, type EventPhoto } from '../components/EventPhoto';
+import { eventGalleryGrid, eventMedia, eventPairGrid } from '../lib/ui';
 
 import chemTuroPoster from '../assets/images/pages/organization-overview/educational-seminars/484510295_1226855222777635_106740579527946506_n.jpg';
 import webinarPoster02 from '../assets/images/pages/organization-overview/educational-seminars/485149812_1228859229243901_1190122396517779084_n.jpg';
@@ -53,13 +54,13 @@ export default function WebinarsSeminarsEvent() {
           <p className="mt-2 text-sm text-[#efe3f0]/65">Select a poster to view it at full size.</p>
         </PageItem>
 
-        <div className="mx-auto mt-5 grid max-w-4xl grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-8">
+        <div className={`mt-5 ${eventGalleryGrid}`}>
           {webinarPosters.map((photo, index) => (
             <PageItem key={photo.src} className="min-w-0">
               <EventPhotoButton
                 photo={photo}
                 onOpen={setSelectedPhoto}
-                imageClassName="h-auto w-full object-contain"
+                frameClassName={eventMedia.poster}
               />
               <h3 className="mt-3 text-sm font-semibold text-[#ead9ec] sm:text-base">
                 {index === 0 ? 'ChemTuro' : `Webinar poster ${String(index + 1).padStart(2, '0')}`}
@@ -84,13 +85,13 @@ export default function WebinarsSeminarsEvent() {
           </p>
         </PageItem>
 
-        <div className="mx-auto mt-5 grid max-w-3xl grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-7">
+        <div className={`mt-5 ${eventPairGrid}`}>
           {workshopPhotos.map((photo, index) => (
             <PageItem key={photo.src} className="min-w-0">
               <EventPhotoButton
                 photo={photo}
                 onOpen={setSelectedPhoto}
-                imageClassName="h-auto w-full object-contain"
+                frameClassName={eventMedia.pair}
               />
               <h3 className="mt-3 text-sm font-semibold text-[#ead9ec] sm:text-base">
                 {index === 0 ? 'QuimiConnect' : `Workshop activity ${index}`}

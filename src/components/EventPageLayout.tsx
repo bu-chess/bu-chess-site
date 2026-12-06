@@ -1,6 +1,6 @@
-import { ArrowLeft } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import BackLink from './BackLink';
 import PageMotion, { PageItem } from './PageMotion';
 import PageHeader from './PageHeader';
 import { glassCard, pageShell, PARTNER_FORM_URL } from '../lib/ui';
@@ -24,23 +24,21 @@ export default function EventPageLayout({ title, description, children }: EventP
     <PageMotion>
       <section className={pageShell}>
         <PageItem>
+          {/* Always a single row. Desktop (lg+) matches the PageHeader eyebrow on the
+              Overview / Flagship Events pages; on smaller screens the "Event Highlights:" label
+              is hidden (the nav's aria-label still names it) and the type steps down so the
+              three events always fit on one line, down to 320px phones. */}
           <nav
             aria-label="Event highlights"
-            className="flex flex-wrap items-center gap-x-2 gap-y-2 font-monda text-xs uppercase tracking-wide"
+            className="flex items-center gap-x-2 whitespace-nowrap font-monda text-[10px] uppercase tracking-[0.06em] min-[380px]:text-xs min-[380px]:tracking-[0.15em] sm:gap-x-3 sm:text-base sm:tracking-[0.2em]"
           >
-            <Link
-              to="/overview"
-              aria-label="Back to Organization Overview"
-              className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-[#dba4eb] transition hover:bg-white/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#dba4eb]"
-            >
-              <ArrowLeft className="h-4 w-4" aria-hidden />
-            </Link>
-            <span className="text-[#efe3f0]/80">Event Highlights:</span>
+            <BackLink to="/overview" label="Back to Organization Overview" />
+            <span className="hidden text-[#efe3f0]/80 lg:inline">Event Highlights:</span>
             {eventNavigation.map(({ to, label }, index) => {
               const isCurrent = pathname === to;
 
               return (
-                <span key={to} className="inline-flex items-center gap-2">
+                <span key={to} className="inline-flex items-center gap-2 sm:gap-3">
                   {index > 0 && (
                     <span aria-hidden className="text-[#c68de5]">
                       ·

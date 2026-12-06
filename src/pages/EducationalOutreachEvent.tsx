@@ -1,9 +1,9 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { CalendarDays, MapPin, Users } from 'lucide-react';
 import { PageItem } from '../components/PageMotion';
 import EventPageLayout from '../components/EventPageLayout';
 import { EventPhotoLightbox, EventPhotoSlideshow, type EventPhoto } from '../components/EventPhoto';
-import { glassCard } from '../lib/ui';
+import { eventMedia, glassCard, horizontalScrollStrip } from '../lib/ui';
 
 type OutreachSchool = {
   name: string;
@@ -79,10 +79,26 @@ export default function EducationalOutreachEvent() {
   const [selectedSchoolIndex, setSelectedSchoolIndex] = useState(1);
   const [selectedPhoto, setSelectedPhoto] = useState<EventPhoto | null>(null);
   const selectedSchool = schools[selectedSchoolIndex];
+  const tabListRef = useRef<HTMLDivElement>(null);
+  const hasCenteredTab = useRef(false);
 
   const selectSchool = (index: number) => {
     setSelectedSchoolIndex(index);
   };
+
+  // When the tab row scrolls sideways (phones), keep the selected school centred in view.
+  // Only scrolls the row itself, never the page.
+  useEffect(() => {
+    const tabList = tabListRef.current;
+    const tab = tabList?.children[selectedSchoolIndex];
+    if (!tabList || !(tab instanceof HTMLElement)) return;
+
+    tabList.scrollTo({
+      left: tab.offsetLeft - (tabList.clientWidth - tab.offsetWidth) / 2,
+      behavior: hasCenteredTab.current ? 'smooth' : 'auto'
+    });
+    hasCenteredTab.current = true;
+  }, [selectedSchoolIndex]);
 
   const closePhoto = useCallback(() => setSelectedPhoto(null), []);
 
@@ -99,9 +115,12 @@ export default function EducationalOutreachEvent() {
         </PageItem>
         <PageItem className="mt-4">
           <div
+            ref={tabListRef}
             role="tablist"
             aria-label="Outreach schools"
-            className="flex flex-wrap gap-x-6 gap-y-3"
+            // One row that scrolls sideways when the names don't fit (phones); it bleeds into
+            // the page padding so tabs scroll to the screen edge and fade out there
+            className={`relative flex gap-x-6 py-1 ${horizontalScrollStrip}`}
           >
             {schools.map((school, index) => {
               const isSelected = index === selectedSchoolIndex;
@@ -115,7 +134,7 @@ export default function EducationalOutreachEvent() {
                   aria-selected={isSelected}
                   aria-controls="outreach-school-panel"
                   onClick={() => selectSchool(index)}
-                  className={`border-b-2 pb-1 text-left text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#dba4eb] sm:text-base ${
+                  className={`shrink-0 whitespace-nowrap border-b-2 pb-1 text-left text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#dba4eb] sm:text-base ${
                     isSelected
                       ? 'border-[#c68de5] font-semibold text-[#ead9ec]'
                       : 'border-transparent text-[#efe3f0]/60 hover:text-white'
@@ -132,7 +151,9 @@ export default function EducationalOutreachEvent() {
           id="outreach-school-panel"
           role="tabpanel"
           aria-labelledby={`outreach-school-tab-${selectedSchoolIndex}`}
-          className="mt-5 grid items-stretch gap-4 md:grid-cols-2 lg:gap-6"
+          // Side by side only from xl up: narrower than that, the 16:9 photo would end up
+          // shorter than the details card next to it
+          className="mt-5 grid items-stretch gap-4 lg:gap-6 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]"
         >
           <PageItem className="min-w-0">
             <EventPhotoSlideshow
@@ -140,10 +161,8 @@ export default function EducationalOutreachEvent() {
               photos={selectedSchool.photos}
               onOpen={setSelectedPhoto}
               ariaLabel={`${selectedSchool.name} outreach photos`}
-              className="w-full"
-              imageClassName="object-contain"
+              className={`${eventMedia.hero} w-full`}
               paused={Boolean(selectedPhoto)}
-              naturalSize
             />
           </PageItem>
 
