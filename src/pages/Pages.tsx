@@ -58,6 +58,7 @@ export default function Pages() {
       <section className={pageShell}>
         <PageHeader
           eyebrow="Follow us"
+          back={{ to: '/', label: 'Back to Home' }}
           title="Pages"
           description="Stay updated with the Bicol University Chemical Science Society on our official social media pages."
         />

@@ -19,8 +19,8 @@ const MOBILE_SOLID = 'border-white/20 bg-[#5a2a58]/80 shadow-[0_18px_50px_rgba(4
 
 const navItems = [
   { to: '/', label: 'Home' },
-  { to: '/pages', label: 'Pages' },
-  { to: '/about', label: 'About' }
+  { to: '/about', label: 'About' },
+  { to: '/pages', label: 'Pages' }
 ]
 
 // Page names for the mobile "you are here" label: the nav links plus pages reached from elsewhere.

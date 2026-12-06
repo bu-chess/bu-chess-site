@@ -32,6 +32,7 @@ export default function About() {
       <section className={pageShell}>
         <PageHeader
           eyebrow="Bicol University · Chemistry Department"
+          back={{ to: '/', label: 'Back to Home' }}
           title="About the Department"
           description="Placeholder: Add a brief introduction to the Chemistry Department, its role at Bicol University, and what makes its learning community distinctive."
         />

@@ -1,20 +1,29 @@
+import BackLink from './BackLink';
 import { PageItem } from './PageMotion';
 
 type PageHeaderProps = {
   eyebrow?: string;
   title: string;
   description?: string;
+  /** Adds a back arrow before the eyebrow */
+  back?: { to: string; label: string };
 };
 
-/** Standard page title block: small label, large heading, optional intro line. */
-export default function PageHeader({ eyebrow, title, description }: PageHeaderProps) {
+/**
+ * Standard page title block: small label, large heading, optional intro line.
+ * Spans the full content width, like the Organization Overview header.
+ */
+export default function PageHeader({ eyebrow, title, description, back }: PageHeaderProps) {
   return (
-    <header className="max-w-3xl">
-      {eyebrow && (
-        <PageItem>
-          <p className="font-monda text-xs uppercase tracking-[0.2em] text-[#c68de5] sm:text-base">
-            {eyebrow}
-          </p>
+    <header className="w-full">
+      {(eyebrow || back) && (
+        <PageItem className="flex items-center gap-2">
+          {back && <BackLink to={back.to} label={back.label} />}
+          {eyebrow && (
+            <p className="font-monda text-xs uppercase tracking-[0.2em] text-[#c68de5] sm:text-base">
+              {eyebrow}
+            </p>
+          )}
         </PageItem>
       )}
 
@@ -26,7 +35,8 @@ export default function PageHeader({ eyebrow, title, description }: PageHeaderPr
 
       {description && (
         <PageItem>
-          <p className="mt-4 text-[15px] leading-relaxed text-[#efe3f0]/80 sm:mt-5 sm:text-xl">
+          {/* Justified only from sm up: on narrow phones justification leaves wide gaps */}
+          <p className="mt-4 text-[15px] leading-relaxed text-[#efe3f0]/80 sm:mt-5 sm:text-justify sm:text-xl">
             {description}
           </p>
         </PageItem>

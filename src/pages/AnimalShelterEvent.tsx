@@ -4,11 +4,13 @@ import { PageItem } from '../components/PageMotion';
 import EventPageLayout from '../components/EventPageLayout';
 import {
   EventPhotoButton,
+  EventPhotoCarousel,
   EventPhotoLightbox,
   EventPhotoSlideshow,
   type EventPhoto
 } from '../components/EventPhoto';
-import { glassCard } from '../lib/ui';
+import { eventGalleryGrid, eventMedia, glassCard } from '../lib/ui';
+import { useMediaQuery } from '../lib/useMediaQuery';
 import shelterCover from '../assets/images/pages/organization-overview/animal-shelter-support/493309302_1263957109067446_3747202968112400697_n (1).jpg';
 
 const shelterPhotos = Object.entries(
@@ -50,21 +52,31 @@ const galleryPhotos = shelterPhotos.slice(0, 6);
 export default function AnimalShelterEvent() {
   const [selectedPhoto, setSelectedPhoto] = useState<EventPhoto | null>(null);
   const closePhoto = useCallback(() => setSelectedPhoto(null), []);
+  // Tablets and up get the carousel; phones keep the single-photo slideshow
+  const isDesktop = useMediaQuery('(min-width: 768px)');
 
   return (
     <EventPageLayout
       title="Animal Shelter Support"
       description="Placeholder: Add a short description of this activity, who it helped, and how members took part."
     >
-      <PageItem className="mx-auto mt-8 w-full max-w-4xl">
-        <EventPhotoSlideshow
-          photos={slideshowPhotos}
-          onOpen={setSelectedPhoto}
-          ariaLabel="Animal shelter support photos"
-          className="aspect-video w-full"
-          imageClassName="object-cover"
-          paused={Boolean(selectedPhoto)}
-        />
+      <PageItem className="mt-8 w-full">
+        {isDesktop ? (
+          <EventPhotoCarousel
+            photos={slideshowPhotos}
+            onOpen={setSelectedPhoto}
+            ariaLabel="Animal shelter support photos"
+            paused={Boolean(selectedPhoto)}
+          />
+        ) : (
+          <EventPhotoSlideshow
+            photos={slideshowPhotos}
+            onOpen={setSelectedPhoto}
+            ariaLabel="Animal shelter support photos"
+            className={`${eventMedia.hero} w-full`}
+            paused={Boolean(selectedPhoto)}
+          />
+        )}
       </PageItem>
 
       <div className="mt-6 grid gap-4 md:grid-cols-2 sm:gap-6">
@@ -111,13 +123,13 @@ export default function AnimalShelterEvent() {
           <p className="mt-2 text-sm text-[#efe3f0]/65">Select a photo to enlarge it.</p>
         </PageItem>
 
-        <div className="mx-auto mt-5 grid max-w-4xl grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5">
+        <div className={`mt-5 ${eventGalleryGrid}`}>
           {galleryPhotos.map((photo) => (
-            <PageItem key={photo.src}>
+            <PageItem key={photo.src} className="min-w-0">
               <EventPhotoButton
                 photo={photo}
                 onOpen={setSelectedPhoto}
-                imageClassName="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                frameClassName={eventMedia.tile}
               />
             </PageItem>
           ))}
