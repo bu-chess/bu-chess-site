@@ -1,5 +1,5 @@
-import { Link } from 'react-router-dom'
-import PageMotion, { PageItem } from '../components/PageMotion'
+import { Link } from 'react-router-dom';
+import PageMotion, { PageItem } from '../components/PageMotion';
 
 export default function NotFound() {
   return (
@@ -20,5 +20,5 @@ export default function NotFound() {
         </div>
       </div>
     </PageMotion>
-  )
+  );
 }

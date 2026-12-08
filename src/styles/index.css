@@ -12,20 +12,13 @@ body,
   padding: 0;
 }
 
-/*
-  Use `clip` (not `hidden`) to stop sideways overflow: `hidden` on both html and body turns <body>
-  into its own scroll container, so the window never scrolls and scroll listeners never fire.
-*/
+/* `clip`, not `hidden`: `hidden` on both makes <body> the scroll container, so window scroll events never fire */
 html,
 body {
   overflow-x: clip;
 }
 
-/*
-  Hide the native page scrollbar: it takes up width, so scrolling pages were narrower than the
-  homepage and the layout jumped between them. <ScrollBar /> draws an overlay replacement.
-  The page still scrolls normally (wheel, keyboard, touch).
-*/
+/* The native scrollbar takes up width and made the layout jump between pages; <ScrollBar /> replaces it */
 html {
   scrollbar-width: none;
 }
@@ -35,9 +28,9 @@ html::-webkit-scrollbar {
 }
 
 body {
-  /* Matches the backdrop so overscroll / bounce never flashes white */
+  /* Matches the backdrop so overscroll never flashes white */
   background-color: #1a0f2e;
-  font-family: "Kumbh Sans", sans-serif;
+  font-family: 'Kumbh Sans', sans-serif;
   min-height: 100dvh;
 }
 

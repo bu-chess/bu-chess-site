@@ -13,7 +13,9 @@ type OutreachSchool = {
 };
 
 function createSchoolPhotos(assets: Record<string, string>, schoolName: string): EventPhoto[] {
-  const sortedAssets = Object.entries(assets).sort(([left], [right]) => left.localeCompare(right));
+  const sortedAssets = Object.entries(assets).sort(([left], [right]) =>
+    left.localeCompare(right, undefined, { numeric: true })
+  );
 
   if (sortedAssets.length === 0) {
     throw new Error(`No outreach photos found for ${schoolName}.`);
@@ -31,8 +33,6 @@ const cabanganPhotos = createSchoolPhotos(
     { eager: true, import: 'default' }
   ),
   'Cabangan Elementary School'
-).sort(
-  (left, right) => Number(!left.src.includes('79e84010')) - Number(!right.src.includes('79e84010'))
 );
 
 const kilicaoPhotos = createSchoolPhotos(
@@ -82,12 +82,7 @@ export default function EducationalOutreachEvent() {
   const tabListRef = useRef<HTMLDivElement>(null);
   const hasCenteredTab = useRef(false);
 
-  const selectSchool = (index: number) => {
-    setSelectedSchoolIndex(index);
-  };
-
-  // When the tab row scrolls sideways (phones), keep the selected school centred in view.
-  // Only scrolls the row itself, never the page.
+  // Keep the selected tab centred when the row scrolls sideways (scrolls the row, never the page)
   useEffect(() => {
     const tabList = tabListRef.current;
     const tab = tabList?.children[selectedSchoolIndex];
@@ -105,7 +100,16 @@ export default function EducationalOutreachEvent() {
   return (
     <EventPageLayout
       title="Educational Outreach Programs"
-      description="Placeholder: Introduce the society's outreach efforts and how members bring hands-on chemistry learning to local schools."
+      description={
+        <>
+          In collaboration with Bicol University offices, such as the{' '}
+          <strong>
+            Regional Center for Science and Mathematics Education Development (BU-RCSMED)
+          </strong>
+          , BU CheSS promotes science education, student learning, and community engagement through
+          meaningful educational initiatives and interactive activities.
+        </>
+      }
     >
       <section className="mt-8" aria-labelledby="outreach-school-title">
         <PageItem>
@@ -118,8 +122,6 @@ export default function EducationalOutreachEvent() {
             ref={tabListRef}
             role="tablist"
             aria-label="Outreach schools"
-            // One row that scrolls sideways when the names don't fit (phones); it bleeds into
-            // the page padding so tabs scroll to the screen edge and fade out there
             className={`relative flex gap-x-6 py-1 ${horizontalScrollStrip}`}
           >
             {schools.map((school, index) => {
@@ -133,7 +135,7 @@ export default function EducationalOutreachEvent() {
                   id={`outreach-school-tab-${index}`}
                   aria-selected={isSelected}
                   aria-controls="outreach-school-panel"
-                  onClick={() => selectSchool(index)}
+                  onClick={() => setSelectedSchoolIndex(index)}
                   className={`shrink-0 whitespace-nowrap border-b-2 pb-1 text-left text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#dba4eb] sm:text-base ${
                     isSelected
                       ? 'border-[#c68de5] font-semibold text-[#ead9ec]'
@@ -151,8 +153,7 @@ export default function EducationalOutreachEvent() {
           id="outreach-school-panel"
           role="tabpanel"
           aria-labelledby={`outreach-school-tab-${selectedSchoolIndex}`}
-          // Side by side only from xl up: narrower than that, the 16:9 photo would end up
-          // shorter than the details card next to it
+          // Side by side only from xl up; narrower, the 16:9 photo is shorter than the card
           className="mt-5 grid items-stretch gap-4 lg:gap-6 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]"
         >
           <PageItem className="min-w-0">
@@ -175,29 +176,19 @@ export default function EducationalOutreachEvent() {
             </p>
 
             <dl className="mt-5 space-y-3 border-t border-white/10 pt-4">
-              <div className="flex items-start gap-3">
-                <CalendarDays className="mt-0.5 h-4 w-4 shrink-0 text-[#c68de5]" aria-hidden />
-                <div>
-                  <dt className="font-monda text-xs text-[#efe3f0]/55">When</dt>
-                  <dd className="mt-1 text-sm text-[#efe3f0]/80">Add event date</dd>
+              {[
+                { icon: CalendarDays, label: 'When', value: 'Add event date' },
+                { icon: MapPin, label: 'Where', value: selectedSchool.where },
+                { icon: Users, label: 'Who', value: 'Add participating members and learners' }
+              ].map(({ icon: Icon, label, value }) => (
+                <div key={label} className="flex items-start gap-3">
+                  <Icon className="mt-0.5 h-4 w-4 shrink-0 text-[#c68de5]" aria-hidden />
+                  <div>
+                    <dt className="font-monda text-xs text-[#efe3f0]/55">{label}</dt>
+                    <dd className="mt-1 text-sm text-[#efe3f0]/80">{value}</dd>
+                  </div>
                 </div>
-              </div>
-              <div className="flex items-start gap-3">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#c68de5]" aria-hidden />
-                <div>
-                  <dt className="font-monda text-xs text-[#efe3f0]/55">Where</dt>
-                  <dd className="mt-1 text-sm text-[#efe3f0]/80">{selectedSchool.where}</dd>
-                </div>
-              </div>
-              <div className="flex items-start gap-3">
-                <Users className="mt-0.5 h-4 w-4 shrink-0 text-[#c68de5]" aria-hidden />
-                <div>
-                  <dt className="font-monda text-xs text-[#efe3f0]/55">Who</dt>
-                  <dd className="mt-1 text-sm text-[#efe3f0]/80">
-                    Add participating members and learners
-                  </dd>
-                </div>
-              </div>
+              ))}
             </dl>
           </PageItem>
         </div>

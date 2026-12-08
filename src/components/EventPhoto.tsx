@@ -1,12 +1,15 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type FocusEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { EASE_OUT } from '../lib/motion';
 
 export type EventPhoto = {
   src: string;
   alt: string;
 };
+
+const AUTOPLAY_DELAY = 5000;
 
 type FramedPhotoProps = {
   photo: EventPhoto;
@@ -18,10 +21,8 @@ type FramedPhotoProps = {
 };
 
 /**
- * A photo in a fixed-shape frame. The frame decides the size (not the photo), and the photo
- * is zoomed to fill it edge to edge, trimming whatever overflows (centred). Every photo in a
- * grid or slideshow therefore takes up exactly the same space whatever its original shape;
- * the full, uncropped photo is still shown when it's opened in the lightbox.
+ * A photo cropped to fill a fixed-shape frame, so every photo in a grid or slideshow takes the
+ * same space. The lightbox still shows the full, uncropped photo.
  */
 export function FramedPhoto({
   photo,
@@ -73,6 +74,74 @@ export function EventPhotoButton({
   );
 }
 
+/**
+ * Index state for a looping photo set that advances on its own, pausing while hovered or
+ * focused (spread `pauseHandlers` on the container) or while `paused` is set.
+ */
+function useAutoplay(length: number, paused: boolean) {
+  const [index, setIndex] = useState(0);
+  const [interactionPaused, setInteractionPaused] = useState(false);
+
+  useEffect(() => {
+    if (length < 2 || interactionPaused || paused) return;
+    const timer = window.setTimeout(
+      () => setIndex((current) => (current + 1) % length),
+      AUTOPLAY_DELAY
+    );
+    return () => window.clearTimeout(timer);
+  }, [interactionPaused, paused, index, length]);
+
+  const step = (direction: number) =>
+    setIndex((current) => (current + direction + length) % length);
+
+  const pauseHandlers = {
+    onMouseEnter: () => setInteractionPaused(true),
+    onMouseLeave: () => setInteractionPaused(false),
+    onFocusCapture: () => setInteractionPaused(true),
+    onBlurCapture: (event: FocusEvent<HTMLElement>) => {
+      if (
+        !(event.relatedTarget instanceof Node) ||
+        !event.currentTarget.contains(event.relatedTarget)
+      ) {
+        setInteractionPaused(false);
+      }
+    }
+  };
+
+  return { index, setIndex, step, pauseHandlers };
+}
+
+function ArrowButtons({
+  onStep,
+  className
+}: {
+  onStep: (direction: number) => void;
+  className: string;
+}) {
+  const buttonClass = `absolute top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-[#0c0618]/75 text-white backdrop-blur transition hover:bg-[#0c0618]/95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#dba4eb] ${className}`;
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => onStep(-1)}
+        aria-label="Show previous photo"
+        className={`left-3 ${buttonClass}`}
+      >
+        <ChevronLeft className="h-5 w-5" aria-hidden />
+      </button>
+      <button
+        type="button"
+        onClick={() => onStep(1)}
+        aria-label="Show next photo"
+        className={`right-3 ${buttonClass}`}
+      >
+        <ChevronRight className="h-5 w-5" aria-hidden />
+      </button>
+    </>
+  );
+}
+
 type EventPhotoSlideshowProps = {
   photos: EventPhoto[];
   onOpen: (photo: EventPhoto) => void;
@@ -89,30 +158,14 @@ export function EventPhotoSlideshow({
   className,
   paused = false
 }: EventPhotoSlideshowProps) {
-  const [photoIndex, setPhotoIndex] = useState(0);
-  const [interactionPaused, setInteractionPaused] = useState(false);
+  const { index, step, pauseHandlers } = useAutoplay(photos.length, paused);
   const reducedMotion = useReducedMotion();
-  const photo = photos[photoIndex];
-
-  useEffect(() => {
-    if (photos.length < 2 || interactionPaused || paused) return;
-
-    const timer = window.setTimeout(() => {
-      setPhotoIndex((current) => (current + 1) % photos.length);
-    }, 5000);
-
-    return () => window.clearTimeout(timer);
-  }, [interactionPaused, paused, photoIndex, photos.length]);
 
   if (photos.length === 0) {
     throw new Error(`The ${ariaLabel} slideshow requires at least one photo.`);
   }
 
-  const changePhoto = (direction: number) => {
-    setPhotoIndex((current) => (current + direction + photos.length) % photos.length);
-  };
-
-  const transitionDuration = reducedMotion ? 0 : 0.35;
+  const photo = photos[index];
 
   return (
     <div
@@ -120,17 +173,7 @@ export function EventPhotoSlideshow({
       aria-label={ariaLabel}
       aria-roledescription="carousel"
       className={`group relative isolate overflow-hidden rounded-xl ${className}`}
-      onMouseEnter={() => setInteractionPaused(true)}
-      onMouseLeave={() => setInteractionPaused(false)}
-      onFocusCapture={() => setInteractionPaused(true)}
-      onBlurCapture={(event) => {
-        if (
-          !(event.relatedTarget instanceof Node) ||
-          !event.currentTarget.contains(event.relatedTarget)
-        ) {
-          setInteractionPaused(false);
-        }
-      }}
+      {...pauseHandlers}
     >
       <AnimatePresence initial={false} mode="wait">
         <motion.button
@@ -142,37 +185,13 @@ export function EventPhotoSlideshow({
           initial={reducedMotion ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={reducedMotion ? undefined : { opacity: 0 }}
-          transition={{ duration: transitionDuration }}
+          transition={{ duration: reducedMotion ? 0 : 0.35 }}
         >
-          <FramedPhoto
-            photo={photo}
-            loading="eager"
-            decorative
-            className="h-full w-full"
-          />
+          <FramedPhoto photo={photo} loading="eager" decorative className="h-full w-full" />
         </motion.button>
       </AnimatePresence>
 
-      {photos.length > 1 && (
-        <>
-          <button
-            type="button"
-            onClick={() => changePhoto(-1)}
-            aria-label="Show previous photo"
-            className="absolute left-3 top-1/2 z-10 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-[#0c0618]/75 text-white backdrop-blur transition hover:bg-[#0c0618]/95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#dba4eb]"
-          >
-            <ChevronLeft className="h-5 w-5" aria-hidden />
-          </button>
-          <button
-            type="button"
-            onClick={() => changePhoto(1)}
-            aria-label="Show next photo"
-            className="absolute right-3 top-1/2 z-10 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-[#0c0618]/75 text-white backdrop-blur transition hover:bg-[#0c0618]/95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#dba4eb]"
-          >
-            <ChevronRight className="h-5 w-5" aria-hidden />
-          </button>
-        </>
-      )}
+      {photos.length > 1 && <ArrowButtons onStep={step} className="z-10" />}
     </div>
   );
 }
@@ -193,8 +212,8 @@ function getCarouselOffset(index: number, activeIndex: number, length: number) {
 }
 
 /**
- * Desktop carousel: the active photo sits in the middle with its neighbours peeking out
- * on both sides. Click the middle photo to enlarge it, or a side photo to bring it forward.
+ * Wide-screen carousel: the active photo in the middle with its neighbours peeking out on both
+ * sides. Clicking the middle photo enlarges it; clicking a side photo brings it forward.
  */
 export function EventPhotoCarousel({
   photos,
@@ -203,31 +222,14 @@ export function EventPhotoCarousel({
   className = '',
   paused = false
 }: EventPhotoCarouselProps) {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [interactionPaused, setInteractionPaused] = useState(false);
+  const { index: activeIndex, setIndex, step, pauseHandlers } = useAutoplay(photos.length, paused);
   const reducedMotion = useReducedMotion();
-
-  useEffect(() => {
-    if (photos.length < 2 || interactionPaused || paused) return;
-
-    const timer = window.setTimeout(() => {
-      setActiveIndex((current) => (current + 1) % photos.length);
-    }, 5000);
-
-    return () => window.clearTimeout(timer);
-  }, [interactionPaused, paused, activeIndex, photos.length]);
 
   if (photos.length === 0) {
     throw new Error(`The ${ariaLabel} carousel requires at least one photo.`);
   }
 
-  const changePhoto = (direction: number) => {
-    setActiveIndex((current) => (current + direction + photos.length) % photos.length);
-  };
-
-  const transition = reducedMotion
-    ? { duration: 0 }
-    : { duration: 0.6, ease: [0.22, 1, 0.36, 1] as const };
+  const transition = reducedMotion ? { duration: 0 } : { duration: 0.6, ease: EASE_OUT };
 
   return (
     <div
@@ -235,17 +237,7 @@ export function EventPhotoCarousel({
       aria-label={ariaLabel}
       aria-roledescription="carousel"
       className={className}
-      onMouseEnter={() => setInteractionPaused(true)}
-      onMouseLeave={() => setInteractionPaused(false)}
-      onFocusCapture={() => setInteractionPaused(true)}
-      onBlurCapture={(event) => {
-        if (
-          !(event.relatedTarget instanceof Node) ||
-          !event.currentTarget.contains(event.relatedTarget)
-        ) {
-          setInteractionPaused(false);
-        }
-      }}
+      {...pauseHandlers}
     >
       <div className="relative isolate overflow-hidden">
         {/* Invisible spacer: gives the stage the height of the centre (16:9) slide */}
@@ -261,7 +253,7 @@ export function EventPhotoCarousel({
             <motion.button
               key={photo.src}
               type="button"
-              onClick={() => (isActive ? onOpen(photo) : setActiveIndex(index))}
+              onClick={() => (isActive ? onOpen(photo) : setIndex(index))}
               aria-label={
                 isActive
                   ? `Enlarge photo: ${photo.alt}`
@@ -292,26 +284,7 @@ export function EventPhotoCarousel({
           );
         })}
 
-        {photos.length > 1 && (
-          <>
-            <button
-              type="button"
-              onClick={() => changePhoto(-1)}
-              aria-label="Show previous photo"
-              className="absolute left-3 top-1/2 z-20 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-[#0c0618]/75 text-white backdrop-blur transition hover:bg-[#0c0618]/95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#dba4eb]"
-            >
-              <ChevronLeft className="h-5 w-5" aria-hidden />
-            </button>
-            <button
-              type="button"
-              onClick={() => changePhoto(1)}
-              aria-label="Show next photo"
-              className="absolute right-3 top-1/2 z-20 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-[#0c0618]/75 text-white backdrop-blur transition hover:bg-[#0c0618]/95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#dba4eb]"
-            >
-              <ChevronRight className="h-5 w-5" aria-hidden />
-            </button>
-          </>
-        )}
+        {photos.length > 1 && <ArrowButtons onStep={step} className="z-20" />}
       </div>
 
       {photos.length > 1 && (
@@ -320,7 +293,7 @@ export function EventPhotoCarousel({
             <button
               key={photo.src}
               type="button"
-              onClick={() => setActiveIndex(index)}
+              onClick={() => setIndex(index)}
               aria-label={`Go to photo ${index + 1} of ${photos.length}`}
               aria-current={index === activeIndex ? 'true' : undefined}
               className={`h-2 rounded-full transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#dba4eb] ${
