@@ -11,19 +11,16 @@ import {
 } from '../components/EventPhoto';
 import { eventGalleryGrid, eventMedia, glassCard } from '../lib/ui';
 import { useMediaQuery } from '../lib/useMediaQuery';
-import shelterCover from '../assets/images/pages/organization-overview/animal-shelter-support/493309302_1263957109067446_3747202968112400697_n (1).jpg';
+import shelterCover from '../assets/images/pages/organization-overview/animal-shelter-support/animal-shelter-support-img-1.jpg';
 
 const shelterPhotos = Object.entries(
   import.meta.glob<string>(
     '../assets/images/pages/organization-overview/animal-shelter-support/*.jpg',
-    {
-      eager: true,
-      import: 'default'
-    }
+    { eager: true, import: 'default' }
   )
 )
-  .filter(([path]) => !path.includes('493309302_1263957109067446_3747202968112400697_n'))
-  .sort(([left], [right]) => left.localeCompare(right))
+  .filter(([, src]) => src !== shelterCover)
+  .sort(([left], [right]) => left.localeCompare(right, undefined, { numeric: true }))
   .map(([, src], index) => ({
     src,
     alt: `Animal shelter support event photo ${index + 1}`
@@ -52,13 +49,20 @@ const galleryPhotos = shelterPhotos.slice(0, 6);
 export default function AnimalShelterEvent() {
   const [selectedPhoto, setSelectedPhoto] = useState<EventPhoto | null>(null);
   const closePhoto = useCallback(() => setSelectedPhoto(null), []);
-  // Tablets and up get the carousel; phones keep the single-photo slideshow
+  // Carousel from tablets up, single-photo slideshow on phones
   const isDesktop = useMediaQuery('(min-width: 768px)');
 
   return (
     <EventPageLayout
       title="Animal Shelter Support"
-      description="Placeholder: Add a short description of this activity, who it helped, and how members took part."
+      description={
+        <>
+          Since 2023, <strong>BU CheSS</strong> has been implementing initiatives dedicated to
+          promoting the welfare and protection of rescued animals by providing{' '}
+          <strong> care, resources, and support </strong> to local animal shelters and their rescued
+          animals.
+        </>
+      }
     >
       <PageItem className="mt-8 w-full">
         {isDesktop ? (

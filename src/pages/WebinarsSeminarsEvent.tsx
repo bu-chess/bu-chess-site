@@ -4,13 +4,14 @@ import EventPageLayout from '../components/EventPageLayout';
 import { EventPhotoButton, EventPhotoLightbox, type EventPhoto } from '../components/EventPhoto';
 import { eventGalleryGrid, eventMedia, eventPairGrid } from '../lib/ui';
 
-import chemTuroPoster from '../assets/images/pages/organization-overview/educational-seminars/484510295_1226855222777635_106740579527946506_n.jpg';
-import webinarPoster02 from '../assets/images/pages/organization-overview/educational-seminars/485149812_1228859229243901_1190122396517779084_n.jpg';
-import webinarPoster03 from '../assets/images/pages/organization-overview/educational-seminars/485163252_1227168496079641_3990161548584464912_n.jpg';
-import webinarPoster04 from '../assets/images/pages/organization-overview/educational-seminars/485308132_1229621319167692_4012431602356506619_n.jpg';
-import webinarPoster05 from '../assets/images/pages/organization-overview/educational-seminars/491339583_1253523046777519_192801929423275688_n.jpg';
-import webinarPoster06 from '../assets/images/pages/organization-overview/educational-seminars/491403040_1255118039951353_3626650937279252342_n.jpg';
-import quimiConnectPoster from '../assets/images/pages/organization-overview/educational-seminars/496036046_1281394870657003_8382585524015298110_n.jpg';
+import chemTuroPoster from '../assets/images/pages/organization-overview/educational-seminars/educational-seminars-img-1.jpg';
+import webinarPoster02 from '../assets/images/pages/organization-overview/educational-seminars/educational-seminars-img-2.jpg';
+import webinarPoster03 from '../assets/images/pages/organization-overview/educational-seminars/educational-seminars-img-3.jpg';
+import webinarPoster04 from '../assets/images/pages/organization-overview/educational-seminars/educational-seminars-img-4.jpg';
+import webinarPoster05 from '../assets/images/pages/organization-overview/educational-seminars/educational-seminars-img-5.jpg';
+import webinarPoster06 from '../assets/images/pages/organization-overview/educational-seminars/educational-seminars-img-6.jpg';
+import quimiConnectPoster from '../assets/images/pages/organization-overview/educational-seminars/educational-seminars-img-7.jpg';
+import workshopPhoto from '../assets/images/pages/organization-overview/educational-seminars/educational-seminars-img-8.jfif';
 
 const webinarPosters: EventPhoto[] = [
   { src: chemTuroPoster, alt: 'ChemTuro educational webinar poster' },
@@ -22,17 +23,8 @@ const webinarPosters: EventPhoto[] = [
 ];
 
 const workshopPhotos: EventPhoto[] = [
-  {
-    src: quimiConnectPoster,
-    alt: 'QuimiConnect seminar and workshop poster'
-  },
-  {
-    src: new URL(
-      '../assets/images/pages/organization-overview/educational-seminars/779357455_1390472073226350_3849991973947302086_n.jfif',
-      import.meta.url
-    ).href,
-    alt: 'Seminar and workshop activity photo'
-  }
+  { src: quimiConnectPoster, alt: 'QuimiConnect seminar and workshop poster' },
+  { src: workshopPhoto, alt: 'Seminar and workshop activity photo' }
 ];
 
 export default function WebinarsSeminarsEvent() {
@@ -42,7 +34,15 @@ export default function WebinarsSeminarsEvent() {
   return (
     <EventPageLayout
       title="Educational Webinars & Seminars"
-      description="Placeholder: Introduce the society's learning events, featured topics, and the people they bring together."
+      description={
+        <>
+          <strong>BU CheSS</strong> conducts webinars that promote{' '}
+          <strong>chemistry education, professional growth, and knowledge-sharing</strong> by
+          exploring diverse chemistry-related topics, sharing{' '}
+          <strong>expert insights, and introducing participants to career opportunities</strong> in
+          the field of chemistry.
+        </>
+      }
     >
       <section className="mt-8" aria-labelledby="webinar-series-title">
         <PageItem>
@@ -51,7 +51,7 @@ export default function WebinarsSeminarsEvent() {
           </h2>
         </PageItem>
         <PageItem>
-          <p className="mt-2 text-sm text-[#efe3f0]/65">Select a poster to view it at full size.</p>
+          <p className="mt-2 text-sm text-[#efe3f0]/65">Placeholder</p>
         </PageItem>
 
         <div className={`mt-5 ${eventGalleryGrid}`}>
@@ -78,11 +78,6 @@ export default function WebinarsSeminarsEvent() {
           >
             Seminars & Workshops
           </h2>
-        </PageItem>
-        <PageItem>
-          <p className="mt-2 text-sm text-[#efe3f0]/65">
-            Placeholder: Add details about the sessions, speakers, and hands-on activities.
-          </p>
         </PageItem>
 
         <div className={`mt-5 ${eventPairGrid}`}>

@@ -1,11 +1,8 @@
-import React from 'react'
-
 export default function Footer() {
   return (
-    <footer className="bg-white border-t mt-8">
-      <div className="max-w-6xl mx-auto p-6 text-sm text-gray-600">
-        © {new Date().getFullYear()} BU CheSS — Building partnerships in chemical sciences.
-      </div>
+    // Same width as `pageShell` so the divider lines up with the page content
+    <footer className="relative z-10 mx-auto w-[calc(100%-2rem)] max-w-[1920px] border-t border-white/10 px-4 py-6 text-center font-monda text-xs tracking-wide text-[#efe3f0]/50 sm:w-[calc(100%-5rem)] sm:px-6 sm:text-sm lg:px-9">
+      © {new Date().getFullYear()} BU CheSS. All rights reserved.
     </footer>
-  )
+  );
 }
