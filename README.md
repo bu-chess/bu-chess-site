@@ -1,1 +1,1 @@
-# BU-CheSS-Site
+# bu-chess-site
