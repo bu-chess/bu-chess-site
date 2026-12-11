@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import BackLink from './BackLink';
 import PageMotion, { PageItem } from './PageMotion';
 import PageHeader from './PageHeader';
 import PartnerCta from './PartnerCta';
@@ -30,10 +29,10 @@ export default function EventPageLayout({ title, description, children }: EventP
     <PageMotion>
       <section className={pageShell}>
         <PageItem>
-          {/* One row like PageEyebrow; the links shrink to fit (see useFitText). The
-              "Event Highlights:" label only shows from lg up. */}
-          <nav aria-label="Event highlights" className="flex items-center gap-x-1 sm:gap-x-3">
-            <BackLink to="/overview" label="Back to Organization Overview" />
+          {/* One row like PageEyebrow, at the height the back arrow used to give it; the
+              links shrink to fit (see useFitText). The "Event Highlights:" label only shows
+              from lg up. */}
+          <nav aria-label="Event highlights" className="flex min-h-8 items-center sm:min-h-9">
             <div ref={linksContainerRef} className="min-w-0 flex-1 [contain:inline-size]">
               <div
                 ref={linksRef}

@@ -1,18 +1,19 @@
 import { ArrowUpRight, Facebook, Instagram, Linkedin } from 'lucide-react';
-import type { ComponentType, SVGProps } from 'react';
+import type { ComponentType, ReactNode, SVGProps } from 'react';
 import PageMotion, { PageItem } from '../components/PageMotion';
 import PageHeader from '../components/PageHeader';
-import { glassCard, pageShell } from '../lib/ui';
+import { glassCard, hoverLiftCard, pageShell, richText } from '../lib/ui';
 
 // ─── Page content ──────────────────────────────────────────────────────────────
 // Items marked TODO are placeholders.
+// Descriptions can mix in bold: write them as JSX, e.g. <>… <strong>bold</strong> …</> (see richText).
 
 type SocialPage = {
   icon: ComponentType<{ className?: string }>;
   platform: string;
   handle: string;
   url: string;
-  description: string;
+  description: ReactNode;
 };
 
 const socialPages: SocialPage[] = [
@@ -58,7 +59,6 @@ export default function Pages() {
       <section className={pageShell}>
         <PageHeader
           eyebrow="Follow us"
-          back={{ to: '/', label: 'Back to Home' }}
           title="Pages"
           description={
             <>
@@ -89,7 +89,7 @@ function SocialCard({ page }: { page: SocialPage }) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`${platform}: ${handle} (opens in a new tab)`}
-      className={`${glassCard} group flex h-full flex-col p-6 transition hover:border-[#c68de5]/50 hover:bg-[#8f7ca0]/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#dba4eb] sm:p-8`}
+      className={`${glassCard} group flex h-full flex-col p-6 ${hoverLiftCard} hover:border-[#c68de5]/50 hover:bg-[#8f7ca0]/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#dba4eb] sm:p-8`}
     >
       {/* Name and handle go below this row, so "Visit page" never squeezes them on narrow cards */}
       <div className="flex items-center justify-between gap-4">
@@ -115,7 +115,7 @@ function SocialCard({ page }: { page: SocialPage }) {
         </p>
       </div>
 
-      <p className="mt-3 text-[15px] leading-relaxed text-[#efe3f0]/80 sm:mt-4 sm:text-base">
+      <p className={`mt-3 text-[15px] leading-relaxed text-[#efe3f0]/80 sm:mt-4 sm:text-base ${richText}`}>
         {description}
       </p>
     </a>

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import PageEyebrow from '../components/PageEyebrow';
 import PageTitle from '../components/PageTitle';
 import PageMotion, { PageItem } from '../components/PageMotion';
-import { glassCard, pageShell } from '../lib/ui';
+import { glassCard, hoverLiftCard, justifiedText, pageShell, richText } from '../lib/ui';
 import organizationLogo from '../assets/images/bu-chess-logo-white.png';
 import animalShelterPhoto from '../assets/images/pages/organization-overview/animal-shelter-support/animal-shelter-support-img-1.jpg';
 import outreachPhoto from '../assets/images/pages/organization-overview/educational-outreach-program/cabangan-elementary-school/cabangan-elementary-school-img-1.jpg';
@@ -11,11 +11,12 @@ import seminarPhoto from '../assets/images/pages/organization-overview/education
 
 // ─── Page content ──────────────────────────────────────────────────────────────
 // Items marked TODO are placeholders.
+// Descriptions can mix in bold: write them as JSX, e.g. <>… <strong>bold</strong> …</> (see richText).
 
 const intro = (
   <>
     The{' '}
-    <strong className="font-bold text-[#ead9ec]">Bicol University Chemical Science Society</strong>{' '}
+    <strong>Bicol University Chemical Science Society</strong>{' '}
     is a department-based organization from the Bicol University College of Science. The
     organization promotes development in terms of social connection among Chemistry students, the
     community, and organizations within and outside the Bicol University.
@@ -84,10 +85,7 @@ export default function OrganizationOverview() {
     <PageMotion>
       <section className={pageShell}>
         <header className="w-full">
-          <PageEyebrow
-            text="Bicol University Chemical Science Society"
-            back={{ to: '/', label: 'Back to Home' }}
-          />
+          <PageEyebrow text="Bicol University Chemical Science Society" />
 
           <div className="mt-5 grid gap-6 sm:mt-6 sm:grid-cols-[minmax(0,11rem)_minmax(0,1fr)] sm:items-center sm:gap-8">
             <PageItem className="mx-auto w-36 sm:mx-0 sm:w-full">
@@ -103,8 +101,9 @@ export default function OrganizationOverview() {
                 <PageTitle>Organization Overview</PageTitle>
               </PageItem>
               <PageItem>
-                {/* Justified only from sm up: on narrow phones it leaves wide gaps */}
-                <p className="mt-4 text-[15px] leading-relaxed text-[#efe3f0]/80 sm:mt-5 sm:text-justify sm:text-xl">
+                <p
+                  className={`mt-4 text-[15px] leading-relaxed text-[#efe3f0]/80 sm:mt-5 sm:text-xl ${richText} ${justifiedText}`}
+                >
                   {intro}
                 </p>
               </PageItem>
@@ -113,21 +112,11 @@ export default function OrganizationOverview() {
         </header>
 
         <section className="mt-10 sm:mt-12" aria-labelledby="event-highlights-title">
-          <div>
-            <PageItem>
-              <p className="font-monda text-[10px] uppercase tracking-[0.2em] text-[#c68de5] sm:text-xs">
-                What we do
-              </p>
-            </PageItem>
-            <PageItem>
-              <h2
-                id="event-highlights-title"
-                className="mt-1 text-2xl font-bold text-[#ead9ec] sm:text-3xl"
-              >
-                Event Highlights
-              </h2>
-            </PageItem>
-          </div>
+          <PageItem>
+            <h2 id="event-highlights-title" className="text-2xl font-bold text-[#ead9ec] sm:text-3xl">
+              Event Highlights
+            </h2>
+          </PageItem>
 
           <div className="mt-5 grid grid-cols-1 gap-4 sm:mt-6 sm:gap-6 md:grid-cols-3">
             {eventHighlights.map(({ category, image, imageAlt, title, description, to }) => (
@@ -137,7 +126,7 @@ export default function OrganizationOverview() {
                   className="group block h-full rounded-[24px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#dba4eb] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0c0618]"
                 >
                   <article
-                    className={`${glassCard} flex h-full flex-col overflow-hidden transition-colors group-hover:border-[#c68de5]/50 group-hover:bg-[#8f7ca0]/25`}
+                    className={`${glassCard} flex h-full flex-col overflow-hidden ${hoverLiftCard} group-hover:border-[#c68de5]/50 group-hover:bg-[#8f7ca0]/25`}
                   >
                     <div className="aspect-[16/9] overflow-hidden bg-[#27183f]">
                       <img src={image} alt={imageAlt} className="h-full w-full object-cover" />
@@ -150,7 +139,7 @@ export default function OrganizationOverview() {
                       <span className="mt-2 self-start rounded-full border border-[#dba4eb]/30 bg-[#ad63cf]/20 px-2.5 py-1 font-monda text-[9px] uppercase tracking-wider text-[#ead9ec]">
                         {category}
                       </span>
-                      <p className="mt-2 text-[13px] leading-relaxed text-[#efe3f0]/75 sm:text-sm">
+                      <p className={`mt-2 text-[13px] leading-relaxed text-[#efe3f0]/75 sm:text-sm ${richText}`}>
                         {description}
                       </p>
                     </div>
@@ -162,31 +151,25 @@ export default function OrganizationOverview() {
         </section>
 
         <section className="mt-12 sm:mt-16" aria-labelledby="organization-details-title">
-          <div>
-            <PageItem>
-              <p className="font-monda text-[10px] uppercase tracking-[0.2em] text-[#c68de5] sm:text-xs">
-                Who we are
-              </p>
-            </PageItem>
-            <PageItem>
-              <h2
-                id="organization-details-title"
-                className="mt-1 text-2xl font-bold text-[#ead9ec] sm:text-3xl"
-              >
-                About the Organization
-              </h2>
-            </PageItem>
-          </div>
+          <PageItem>
+            <h2 id="organization-details-title" className="text-2xl font-bold text-[#ead9ec] sm:text-3xl">
+              About the Organization
+            </h2>
+          </PageItem>
 
-          <div className="mt-5 grid grid-cols-1 items-stretch gap-3 sm:mt-6 sm:gap-4 md:grid-cols-3">
+          {/* Three columns only from lg: narrower, the labels beside their icons don't fit */}
+          <div className="mt-5 grid grid-cols-1 items-stretch gap-3 sm:mt-6 sm:gap-4 lg:grid-cols-3">
             {quickFacts.map(({ icon: Icon, label, value, compactValue }) => (
               <PageItem key={label} className={`${glassCard} p-4 sm:p-6`}>
-                <Icon className="h-6 w-6 text-[#c68de5]" aria-hidden />
-                <p className="mt-3 font-monda text-xs uppercase tracking-wider sm:mt-4 sm:text-sm text-[#efe3f0]/60">
-                  {label}
-                </p>
+                {/* Icon and label share a row; the label's line is as tall as the icon */}
+                <div className="flex items-center gap-2 sm:gap-2.5">
+                  <Icon className="h-5 w-5 shrink-0 text-[#c68de5] sm:h-6 sm:w-6" aria-hidden />
+                  <p className="min-w-0 font-monda text-[13px] uppercase leading-5 tracking-wider text-[#efe3f0]/60 sm:text-[15px] sm:leading-6">
+                    {label}
+                  </p>
+                </div>
                 <p
-                  className={`mt-1 font-bold leading-snug text-[#ead9ec] ${compactValue ? 'text-base sm:text-lg' : 'text-lg sm:text-2xl'}`}
+                  className={`mt-2 font-bold sm:mt-3 leading-snug text-[#ead9ec] ${compactValue ? 'text-base sm:text-lg' : 'text-lg sm:text-2xl'}`}
                 >
                   {value}
                 </p>
@@ -203,7 +186,7 @@ export default function OrganizationOverview() {
                   </span>
                   <h3 className="text-xl font-bold text-[#ead9ec] sm:text-2xl">{title}</h3>
                 </div>
-                <p className="mt-4 text-left text-lg leading-relaxed text-[#efe3f0]/80 sm:text-xl">
+                <p className={`mt-4 text-left text-lg leading-relaxed text-[#efe3f0]/80 sm:text-xl ${richText}`}>
                   {text}
                 </p>
               </PageItem>
