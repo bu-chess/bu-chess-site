@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom';
 import logo from '../assets/images/bu-chess-logo.png';
 import PageMotion, { PageItem } from '../components/PageMotion';
+import { hoverLiftButton } from '../lib/ui';
 
 const ctaLinkBase =
   'inline-flex items-center justify-center rounded-full bg-[#ad63cf] font-bold text-[#f8eafa] shadow-lg shadow-purple-950/30 ' +
-  'transition hover:bg-[#bd75dc] focus:outline-none focus:ring-2 focus:ring-[#dba4eb] focus:ring-offset-2 focus:ring-offset-[#0c0618]';
+  'transition hover:bg-[#bd75dc] focus:outline-none focus:ring-2 focus:ring-[#dba4eb] focus:ring-offset-2 focus:ring-offset-[#0c0618] ' +
+  hoverLiftButton;
 
 // Sizes scale with the screen width (clamped), keeping the mockup's proportions on desktop
 const ctaSize =
@@ -17,8 +19,10 @@ export default function Home() {
     <PageMotion footer={false}>
       {/* The larger bottom padding lifts the hero slightly above center */}
       <section className="relative isolate flex min-h-dvh w-full items-center overflow-hidden pb-24 pt-28 text-white sm:pt-36 lg:pb-48">
-        {/* Inset matches the navbar so the logo lines up with its left edge */}
-        <div className="relative z-10 mx-auto w-full max-w-[1920px] px-7 sm:px-10">
+        {/* Centred on phones and tablets. From lg up, where the hero is a row, the box takes
+            the navbar's width and padding (as `pageShell` does) so the logo lines up with the
+            navbar's BU CheSS logo. */}
+        <div className="relative z-10 mx-auto w-full max-w-[1920px] px-7 sm:px-10 lg:w-[calc(100%-5rem)] lg:px-9">
           <div className="flex flex-col items-center gap-6 text-center lg:flex-row lg:gap-[clamp(1.5rem,2vw,2.75rem)] lg:text-left">
             <PageItem className="shrink-0">
               <img

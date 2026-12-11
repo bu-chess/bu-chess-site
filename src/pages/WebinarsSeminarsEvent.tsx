@@ -13,18 +13,21 @@ import webinarPoster06 from '../assets/images/pages/organization-overview/educat
 import quimiConnectPoster from '../assets/images/pages/organization-overview/educational-seminars/educational-seminars-img-7.jpg';
 import workshopPhoto from '../assets/images/pages/organization-overview/educational-seminars/educational-seminars-img-8.jfif';
 
-const webinarPosters: EventPhoto[] = [
-  { src: chemTuroPoster, alt: 'ChemTuro educational webinar poster' },
-  { src: webinarPoster02, alt: 'Educational webinar poster 2' },
-  { src: webinarPoster03, alt: 'Educational webinar poster 3' },
-  { src: webinarPoster04, alt: 'Educational webinar poster 4' },
-  { src: webinarPoster05, alt: 'Educational webinar poster 5' },
-  { src: webinarPoster06, alt: 'Educational webinar poster 6' }
+/** A photo with the event title shown under it (in capitals) */
+type TitledPhoto = EventPhoto & { title: string };
+
+const webinarPosters: TitledPhoto[] = [
+  { src: chemTuroPoster, title: 'ChemTuro', alt: 'ChemTuro: Chemists Imparting Knowledge webinar poster' },
+  { src: webinarPoster02, title: 'ChemSaliksik', alt: 'ChemSaliksik: Chemists in Search for Advancement webinar poster' },
+  { src: webinarPoster03, title: 'KimiKalidad', alt: 'KimiKalidad: The Laboratory Chemist webinar poster' },
+  { src: webinarPoster04, title: 'KimiKalikasan', alt: 'KimiKalikasan: The Environmental Purpose of Chemists webinar poster' },
+  { src: webinarPoster05, title: 'Chemestible', alt: 'Chemestible: Chemists’ Endeavors in the Food Industry webinar poster' },
+  { src: webinarPoster06, title: 'Chemvestigate', alt: 'Chemvestigate: Chem You Seek Forensics? webinar poster' }
 ];
 
-const workshopPhotos: EventPhoto[] = [
-  { src: quimiConnectPoster, alt: 'QuimiConnect seminar and workshop poster' },
-  { src: workshopPhoto, alt: 'Seminar and workshop activity photo' }
+const workshopPhotos: TitledPhoto[] = [
+  { src: quimiConnectPoster, title: 'QuimiConnect', alt: 'QuimiConnect: Discovering the Chemistry of Everyday Life seminar poster' },
+  { src: workshopPhoto, title: 'Empowering Future Chemists', alt: 'Participants of Empowering Future Chemists: An IP Awareness Workshop' }
 ];
 
 export default function WebinarsSeminarsEvent() {
@@ -50,20 +53,17 @@ export default function WebinarsSeminarsEvent() {
             Webinar Series
           </h2>
         </PageItem>
-        <PageItem>
-          <p className="mt-2 text-sm text-[#efe3f0]/65">Placeholder</p>
-        </PageItem>
 
         <div className={`mt-5 ${eventGalleryGrid}`}>
-          {webinarPosters.map((photo, index) => (
+          {webinarPosters.map((photo) => (
             <PageItem key={photo.src} className="min-w-0">
               <EventPhotoButton
                 photo={photo}
                 onOpen={setSelectedPhoto}
                 frameClassName={eventMedia.poster}
               />
-              <h3 className="mt-3 text-sm font-semibold text-[#ead9ec] sm:text-base">
-                {index === 0 ? 'ChemTuro' : `Webinar poster ${String(index + 1).padStart(2, '0')}`}
+              <h3 className="mt-3 text-sm font-semibold uppercase tracking-wide text-[#ead9ec] sm:text-base">
+                {photo.title}
               </h3>
             </PageItem>
           ))}
@@ -81,15 +81,15 @@ export default function WebinarsSeminarsEvent() {
         </PageItem>
 
         <div className={`mt-5 ${eventPairGrid}`}>
-          {workshopPhotos.map((photo, index) => (
+          {workshopPhotos.map((photo) => (
             <PageItem key={photo.src} className="min-w-0">
               <EventPhotoButton
                 photo={photo}
                 onOpen={setSelectedPhoto}
                 frameClassName={eventMedia.pair}
               />
-              <h3 className="mt-3 text-sm font-semibold text-[#ead9ec] sm:text-base">
-                {index === 0 ? 'QuimiConnect' : `Workshop activity ${index}`}
+              <h3 className="mt-3 text-sm font-semibold uppercase tracking-wide text-[#ead9ec] sm:text-base">
+                {photo.title}
               </h3>
             </PageItem>
           ))}

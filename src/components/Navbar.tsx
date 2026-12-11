@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { PARTNER_FORM_URL } from '../lib/ui';
+import { hoverLiftButton, PARTNER_FORM_URL } from '../lib/ui';
 import { EASE_OUT } from '../lib/motion';
 import { useMediaQuery } from '../lib/useMediaQuery';
 import { useBackdrop } from '../lib/backdrop';
 import { BackdropLayers } from './Backdrop';
+// Small copy of bu-chess-logo-white.png (2000px) so every page doesn't load the full image
+import navbarLogo from '../assets/images/bu-chess-logo-white-128.png';
 
 // Mobile scroll fade: fully covers the navbar area, then fades out just below it
 const MOBILE_FADE_MASK =
@@ -42,7 +44,7 @@ const pageNames: Record<string, string> = {
 
 const ctaClasses = `
   shrink-0 rounded-xl bg-[#b76bdb] text-white shadow-lg shadow-purple-950/25
-  transition hover:bg-[#c27ce3]
+  transition hover:bg-[#c27ce3] ${hoverLiftButton}
   focus:outline-none focus:ring-2 focus:ring-[#dba4eb] focus:ring-offset-2 focus:ring-offset-[#0c0618]
 `;
 
@@ -125,15 +127,26 @@ export default function Navbar() {
         ${backdrop.isMobile ? (solid ? MOBILE_SOLID : MOBILE_GLASS) : solid ? DESKTOP_SOLID : DESKTOP_GLASS}
       `}
       >
+        {/* Logo is sized in em, so it scales with the "BU CheSS" text at every breakpoint */}
         <Link
           to="/"
           onClick={closeMenu}
-          className="shrink-0 text-lg tracking-tight sm:text-xl lg:text-[22px]"
+          className="flex shrink-0 items-center gap-[0.4em] text-lg tracking-tight sm:text-xl lg:text-[22px]"
         >
+          <img
+            src={navbarLogo}
+            alt=""
+            aria-hidden
+            width={24}
+            height={24}
+            className="h-[1.2em] w-[1.2em] shrink-0"
+          />
           BU CheSS
         </Link>
 
-        <div className="flex items-center gap-6 lg:gap-8">
+        {/* On phones this takes the space left beside the logo (basis-0), so on narrow
+            screens the current page name shortens instead of the bar wrapping */}
+        <div className="flex min-w-0 flex-1 basis-0 items-center justify-end gap-6 sm:flex-none sm:basis-auto lg:gap-8">
           <nav
             className="hidden items-center gap-7 text-[15px] sm:flex lg:gap-11 lg:text-[17px] xl:gap-14"
             aria-label="Main navigation"
@@ -184,7 +197,7 @@ export default function Navbar() {
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             className="
-              -my-1 -mr-2.5 flex h-11 shrink-0 items-center gap-3 rounded-xl pl-2 pr-2.5 text-[#f2eaf5]
+              -my-1 -mr-2.5 flex h-11 min-w-0 items-center gap-3 rounded-xl pl-2 pr-2.5 text-[#f2eaf5]
               focus:outline-none focus-visible:ring-2 focus-visible:ring-[#dba4eb]
               sm:hidden
             "
@@ -192,11 +205,11 @@ export default function Navbar() {
             {currentPage && (
               <>
                 <span className="sr-only">Current page: </span>
-                <span className="relative overflow-hidden">
+                <span className="relative min-w-0 overflow-hidden">
                   <AnimatePresence mode="wait" initial={false}>
                     <motion.span
                       key={currentPage}
-                      className="block text-[15px] tracking-tight text-[#f2eaf5]/55"
+                      className="block truncate text-[15px] tracking-tight text-[#f2eaf5]/55"
                       initial={{ y: '100%', opacity: 0 }}
                       animate={{ y: 0, opacity: 1 }}
                       exit={{ y: '-100%', opacity: 0 }}
@@ -234,16 +247,13 @@ export default function Navbar() {
                         to={item.to}
                         onClick={closeMenu}
                         aria-current={isActive ? 'page' : undefined}
-                        className={`flex items-center justify-between rounded-xl px-3 py-3 text-base transition-colors ${
+                        className={`flex items-center rounded-xl px-3 py-3 text-base transition-colors ${
                           isActive
                             ? 'bg-white/10 text-white'
                             : 'text-[#f2eaf5]/80 hover:bg-white/5 hover:text-white'
                         }`}
                       >
                         {item.label}
-                        {isActive && (
-                          <span aria-hidden className="h-2 w-2 rounded-full bg-[#c68de5]" />
-                        )}
                       </Link>
                     </li>
                   );
@@ -275,7 +285,7 @@ function MenuIcon({ open }: { open: boolean }) {
   const transition = { duration: 0.3, ease: EASE_OUT };
 
   return (
-    <span aria-hidden className="relative block h-4 w-[22px]">
+    <span aria-hidden className="relative block h-4 w-[22px] shrink-0">
       <motion.span
         className={`${bar} top-0`}
         initial={false}

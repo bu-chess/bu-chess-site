@@ -123,9 +123,6 @@ export default function AnimalShelterEvent() {
             Gallery
           </h2>
         </PageItem>
-        <PageItem>
-          <p className="mt-2 text-sm text-[#efe3f0]/65">Select a photo to enlarge it.</p>
-        </PageItem>
 
         <div className={`mt-5 ${eventGalleryGrid}`}>
           {galleryPhotos.map((photo) => (

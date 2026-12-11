@@ -1,15 +1,22 @@
 import { useEffect, useState, type FocusEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, X, ZoomIn } from 'lucide-react';
 import { EASE_OUT } from '../lib/motion';
+import { hoverLiftCard } from '../lib/ui';
 
 export type EventPhoto = {
   src: string;
   alt: string;
 };
 
-const AUTOPLAY_DELAY = 5000;
+/** How long each photo stays before autoplay moves on (ms) */
+const AUTOPLAY_DELAY = 4000;
+/** Slideshow crossfade (s): the next photo fades in over the current one */
+const CROSSFADE_DURATION = 0.3;
+/** Slideshow photos zoom in a little inside their frame on hover (mouse only, not with reduced motion) */
+const photoZoomOnHover =
+  'transition-transform duration-500 ease-out [@media(hover:hover)_and_(pointer:fine)_and_(prefers-reduced-motion:no-preference)]:group-hover/photo:scale-[1.04]';
 
 type FramedPhotoProps = {
   photo: EventPhoto;
@@ -43,6 +50,29 @@ export function FramedPhoto({
   );
 }
 
+/**
+ * Magnifying glass shown over a photo that opens the lightbox. Put it inside a positioned
+ * element with the `group/photo` class. It shows on hover only where there is a mouse (so a tap
+ * on a phone doesn't leave it stuck on screen), and on keyboard focus.
+ */
+function ZoomHint() {
+  return (
+    <span
+      aria-hidden
+      className="
+        pointer-events-none absolute left-1/2 top-1/2 z-10 grid h-12 w-12 -translate-x-1/2 -translate-y-1/2
+        scale-90 place-items-center rounded-full bg-[#0c0618]/60 text-white opacity-0 shadow-lg backdrop-blur-sm
+        transition duration-200
+        group-focus-visible/photo:scale-100 group-focus-visible/photo:opacity-100
+        [@media(hover:hover)_and_(pointer:fine)]:group-hover/photo:scale-100
+        [@media(hover:hover)_and_(pointer:fine)]:group-hover/photo:opacity-100
+      "
+    >
+      <ZoomIn className="h-5 w-5" />
+    </span>
+  );
+}
+
 type EventPhotoButtonProps = {
   photo: EventPhoto;
   onOpen: (photo: EventPhoto) => void;
@@ -62,7 +92,7 @@ export function EventPhotoButton({
       type="button"
       onClick={() => onOpen(photo)}
       aria-label={`Enlarge photo: ${photo.alt}`}
-      className="group block w-full overflow-hidden rounded-xl p-0 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#dba4eb] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0c0618]"
+      className={`group group/photo relative block w-full overflow-hidden rounded-xl p-0 text-left ${hoverLiftCard} focus:outline-none focus-visible:ring-2 focus-visible:ring-[#dba4eb] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0c0618]`}
     >
       <FramedPhoto
         photo={photo}
@@ -70,6 +100,7 @@ export function EventPhotoButton({
         decorative
         className={`w-full transition-transform duration-300 group-hover:scale-[1.03] ${frameClassName}`}
       />
+      <ZoomHint />
     </button>
   );
 }
@@ -118,7 +149,7 @@ function ArrowButtons({
   onStep: (direction: number) => void;
   className: string;
 }) {
-  const buttonClass = `absolute top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-[#0c0618]/75 text-white backdrop-blur transition hover:bg-[#0c0618]/95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#dba4eb] ${className}`;
+  const buttonClass = `absolute top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-[#0c0618]/75 text-white backdrop-blur transition hover:bg-[#0c0618]/95 [@media(hover:hover)_and_(pointer:fine)]:hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#dba4eb] ${className}`;
 
   return (
     <>
@@ -166,30 +197,49 @@ export function EventPhotoSlideshow({
   }
 
   const photo = photos[index];
+  const fade = reducedMotion ? 0 : CROSSFADE_DURATION;
 
   return (
     <div
       role="region"
       aria-label={ariaLabel}
       aria-roledescription="carousel"
-      className={`group relative isolate overflow-hidden rounded-xl ${className}`}
+      className={`group relative isolate overflow-hidden rounded-xl bg-[#1c1030] ${className}`}
       {...pauseHandlers}
     >
-      <AnimatePresence initial={false} mode="wait">
+      {/* Crossfade: the new photo fades in on top while the old one stays fully visible
+          underneath, then the old one is removed, so the frame never shows through */}
+      <AnimatePresence initial={false}>
         <motion.button
           key={photo.src}
           type="button"
           onClick={() => onOpen(photo)}
           aria-label={`Enlarge photo: ${photo.alt}`}
-          className="absolute inset-0 block h-full w-full focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#dba4eb]"
-          initial={reducedMotion ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={reducedMotion ? undefined : { opacity: 0 }}
-          transition={{ duration: reducedMotion ? 0 : 0.35 }}
+          className="group/photo absolute inset-0 block h-full w-full focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#dba4eb]"
+          initial={{ opacity: 0, zIndex: 1 }}
+          animate={{ opacity: 1, zIndex: 1, transition: { duration: fade } }}
+          exit={{ opacity: 0, zIndex: 0, transition: { opacity: { delay: fade, duration: 0 } } }}
         >
-          <FramedPhoto photo={photo} loading="eager" decorative className="h-full w-full" />
+          <FramedPhoto
+            photo={photo}
+            loading="eager"
+            decorative
+            className={`h-full w-full ${photoZoomOnHover}`}
+          />
+          <ZoomHint />
         </motion.button>
       </AnimatePresence>
+
+      {/* Loads the next photo ahead of time so it is ready when the crossfade starts */}
+      {photos.length > 1 && (
+        <img
+          aria-hidden
+          alt=""
+          src={photos[(index + 1) % photos.length].src}
+          decoding="async"
+          className="hidden"
+        />
+      )}
 
       {photos.length > 1 && <ArrowButtons onStep={step} className="z-10" />}
     </div>
@@ -261,7 +311,7 @@ export function EventPhotoCarousel({
               }
               aria-hidden={isVisible ? undefined : true}
               tabIndex={isVisible ? 0 : -1}
-              className={`absolute left-[19%] top-0 block h-full w-[62%] overflow-hidden rounded-xl shadow-[0_16px_50px_rgba(8,3,22,0.45)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#dba4eb] ${
+              className={`group/photo absolute left-[19%] top-0 block h-full w-[62%] overflow-hidden rounded-xl shadow-[0_16px_50px_rgba(8,3,22,0.45)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#dba4eb] ${
                 isVisible ? '' : 'pointer-events-none'
               }`}
               style={{ zIndex: 10 - distance }}
@@ -278,8 +328,10 @@ export function EventPhotoCarousel({
                 photo={photo}
                 loading={isVisible ? 'eager' : 'lazy'}
                 decorative
-                className="h-full w-full"
+                className={`h-full w-full ${photoZoomOnHover}`}
               />
+              {/* Only the centre photo opens the lightbox; side photos just move forward */}
+              {isActive && <ZoomHint />}
             </motion.button>
           );
         })}

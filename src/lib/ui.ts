@@ -7,6 +7,28 @@ export const glassCard =
 export const pageShell =
   'relative z-10 mx-auto w-[calc(100%-2rem)] max-w-[1920px] px-4 pb-20 pt-28 text-white sm:w-[calc(100%-5rem)] sm:px-6 sm:pb-24 sm:pt-36 lg:px-9';
 
+// Hover "pop" for clickable things, only where there's a mouse (on touch screens a tap would
+// leave it stuck). The lift is skipped when the OS asks for reduced motion; the shadow still shows.
+// Cards (links that are whole cards): lift and a deeper shadow.
+export const hoverLiftCard =
+  'transition duration-300 ease-out ' +
+  '[@media(hover:hover)_and_(pointer:fine)_and_(prefers-reduced-motion:no-preference)]:hover:-translate-y-1.5 ' +
+  '[@media(hover:hover)_and_(pointer:fine)]:hover:shadow-[0_28px_70px_rgba(8,3,22,0.55)]';
+// Buttons: a small lift, nothing else
+export const hoverLiftButton =
+  '[@media(hover:hover)_and_(pointer:fine)_and_(prefers-reduced-motion:no-preference)]:hover:-translate-y-0.5';
+
+// Put on any description paragraph so wrapping words in <strong>…</strong> makes them bold, in
+// the lighter heading colour. Descriptions are ReactNode, so write them as JSX to use it, e.g.
+// description: <>Since 2023, <strong>BU CheSS</strong> has been…</>
+export const richText = '[&_strong]:font-bold [&_strong]:text-[#ead9ec]';
+
+// Justified intro text. Narrow phone lines would leave wide gaps between words, so phones also
+// hyphenate long words (6+ letters, at least 3 on each side; needs <html lang>) and balance the
+// line breaks (text-pretty). From sm up lines are wide enough, so hyphenation is off there.
+export const justifiedText =
+  'text-justify hyphens-auto text-pretty [hyphenate-limit-chars:6_3_3] sm:hyphens-manual';
+
 // Frame shapes for event photos; the frame (not the photo) decides the shape
 export const eventMedia = {
   hero: 'aspect-video',

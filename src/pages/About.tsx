@@ -1,7 +1,9 @@
 import { BookOpen, FlaskConical, Microscope, Users } from 'lucide-react';
 import PageMotion, { PageItem } from '../components/PageMotion';
 import PageHeader from '../components/PageHeader';
-import { glassCard, pageShell } from '../lib/ui';
+import { glassCard, pageShell, richText } from '../lib/ui';
+
+// Descriptions can mix in bold: write them as JSX, e.g. <>… <strong>bold</strong> …</> (see richText).
 
 const departmentTopics = [
   {
@@ -36,7 +38,6 @@ export default function About() {
       <section className={pageShell}>
         <PageHeader
           eyebrow="Bicol University · Chemistry Department"
-          back={{ to: '/', label: 'Back to Home' }}
           title="About the Department"
           description={
             <>
@@ -53,7 +54,7 @@ export default function About() {
                 <Icon className="h-6 w-6 text-[#dba4eb]" aria-hidden />
               </span>
               <h2 className="mt-5 text-xl font-bold text-[#ead9ec] sm:text-2xl">{title}</h2>
-              <p className="mt-3 text-[15px] leading-relaxed text-[#efe3f0]/80 sm:text-base">
+              <p className={`mt-3 text-[15px] leading-relaxed text-[#efe3f0]/80 sm:text-base ${richText}`}>
                 {description}
               </p>
             </PageItem>

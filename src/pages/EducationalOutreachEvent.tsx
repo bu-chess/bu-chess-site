@@ -1,14 +1,16 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { CalendarDays, MapPin, Users } from 'lucide-react';
 import { PageItem } from '../components/PageMotion';
 import EventPageLayout from '../components/EventPageLayout';
 import { EventPhotoLightbox, EventPhotoSlideshow, type EventPhoto } from '../components/EventPhoto';
-import { eventMedia, glassCard, horizontalScrollStrip } from '../lib/ui';
+import { eventMedia, glassCard, horizontalScrollStrip, richText } from '../lib/ui';
 
 type OutreachSchool = {
   name: string;
-  description: string;
+  description: ReactNode;
+  when: string;
   where: string;
+  who: string;
   photos: EventPhoto[];
 };
 
@@ -54,23 +56,43 @@ const chemikayatPhotos = createSchoolPhotos(
 const schools: OutreachSchool[] = [
   {
     name: 'Cabangan Elementary School',
-    description:
-      'Placeholder: Describe the chemistry activities and learning experiences shared with the pupils.',
+    description: (
+      <>
+        Implemented with <strong>BU RCSMED</strong>, the outreach program, participated in by{' '}
+        <strong>Grade 3 and Grade 4 students</strong>, introduced the{' '}
+        basic chemistry concepts behind the set of experiments to be performed
+        and sparked interest in the field of chemical sciences as an initial point of their journey
+        towards pursuing chemistry by providing them with the basic techniques and
+        a glimpse into the laboratory setting.
+      </>
+    ),
+    when: 'October 1, 2025',
     where: 'Cabangan Elementary School',
+    who: 'Grade 3 and Grade 4 students',
     photos: cabanganPhotos
   },
   {
     name: 'Kilicao Elementary School',
-    description:
-      'Placeholder: Add a short summary of this outreach visit and the activities conducted.',
+    description: (
+      <>
+        Aims to bring the excitement of chemistry to elementary school students
+        through engaging, age-appropriate laboratory activities. Designed to spark
+        curiosity and nurture an early appreciation for science, the program introduces basic
+        chemical concepts through simple, safe, and interactive experiments.
+      </>
+    ),
+    when: 'October 14, 2026',
     where: 'Kilicao Elementary School',
+    who: 'Add participating members and learners',
     photos: kilicaoPhotos
   },
   {
     name: 'CHEMIkayat · Malilipot NHS',
     description:
       'Placeholder: Describe the program, its participants, and the chemistry topics explored.',
+    when: 'Add event date',
     where: 'Malilipot National High School',
+    who: 'Add participating members and learners',
     photos: chemikayatPhotos
   }
 ];
@@ -171,15 +193,15 @@ export default function EducationalOutreachEvent() {
             <h3 className="text-xl font-bold leading-snug text-[#ead9ec] sm:text-2xl">
               {selectedSchool.name}
             </h3>
-            <p className="mt-3 text-[15px] leading-relaxed text-[#efe3f0]/80">
+            <p className={`mt-3 text-[15px] leading-relaxed text-[#efe3f0]/80 ${richText}`}>
               {selectedSchool.description}
             </p>
 
             <dl className="mt-5 space-y-3 border-t border-white/10 pt-4">
               {[
-                { icon: CalendarDays, label: 'When', value: 'Add event date' },
+                { icon: CalendarDays, label: 'When', value: selectedSchool.when },
                 { icon: MapPin, label: 'Where', value: selectedSchool.where },
-                { icon: Users, label: 'Who', value: 'Add participating members and learners' }
+                { icon: Users, label: 'Who', value: selectedSchool.who }
               ].map(({ icon: Icon, label, value }) => (
                 <div key={label} className="flex items-start gap-3">
                   <Icon className="mt-0.5 h-4 w-4 shrink-0 text-[#c68de5]" aria-hidden />

@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useState, type ReactNode } from 'react';
 import { CalendarDays } from 'lucide-react';
 import PageMotion, { PageItem } from '../components/PageMotion';
 import PageHeader from '../components/PageHeader';
@@ -9,7 +9,7 @@ import {
   type EventPhoto
 } from '../components/EventPhoto';
 import PartnerCta from '../components/PartnerCta';
-import { eventMedia, pageShell } from '../lib/ui';
+import { eventMedia, pageShell, richText } from '../lib/ui';
 
 type PhotoAssets = Record<string, string>;
 
@@ -82,7 +82,7 @@ type FlagshipEvent = {
   id: string;
   title: string;
   activities: string[];
-  description: string;
+  description: ReactNode;
   schedule: string;
   /** Main photo first */
   slides: EventPhoto[];
@@ -108,6 +108,7 @@ function buildEvent(
 
 // ─── Page content ──────────────────────────────────────────────────────────────
 // Items marked TODO are placeholders.
+// Descriptions can mix in bold: write them as JSX, e.g. <>… <strong>bold</strong> …</> (see richText).
 
 const events: FlagshipEvent[] = [
   buildEvent(
@@ -158,8 +159,7 @@ export default function FlagshipEvents() {
     <PageMotion>
       <section className={pageShell}>
         <PageHeader
-          eyebrow="What we do"
-          back={{ to: '/', label: 'Back to Home' }}
+          eyebrow="Bicol University Chemical Science Society"
           title="Flagship Events"
           description={
             <>
@@ -230,7 +230,7 @@ export default function FlagshipEvents() {
                       </li>
                     ))}
                   </ul>
-                  <p className="mt-4 text-[15px] leading-relaxed text-[#efe3f0]/80 sm:text-lg">
+                  <p className={`mt-4 text-[15px] leading-relaxed text-[#efe3f0]/80 sm:text-lg ${richText}`}>
                     {event.description}
                   </p>
                   <p
